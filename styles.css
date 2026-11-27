@@ -75,7 +75,7 @@ button { font: inherit; }
 .hero::before { top: 98px; right: 4%; }
 .hero::after { top: 123px; right: 6%; width: 430px; height: 430px; }
 .hero-topline, .hero-bottomline { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 20px; color: var(--ink-soft); font-size: 8px; letter-spacing: .17em; }
-.hero-compass { position: absolute; z-index: 0; top: 145px; left: -18px; width: clamp(360px, 34vw, 470px); height: auto; opacity: .5; pointer-events: none; }
+.hero-compass { position: absolute; z-index: 0; top: 35px; left: 50%; width: clamp(340px, 38vw, 430px); height: auto; opacity: .5; pointer-events: none; transform: translateX(-50%); }
 .hero-copy { position: relative; z-index: 2; width: 48%; padding: 106px 0 85px 4.5%; }
 .eyebrow { color: var(--rust); font-size: 8px; font-weight: 600; letter-spacing: .19em; }
 .hero-copy .eyebrow { display: flex; align-items: center; gap: 11px; }
@@ -384,7 +384,7 @@ body.motion-ready .stop { transition-delay: calc(var(--stop-index, 0) * 35ms); }
   .site-header { padding: 0 5%; }
   .primary-nav { gap: 16px; }
   .hero { min-height: 620px; padding-right: 5%; padding-left: 5%; }
-  .hero-compass { top: 145px; left: -55px; width: clamp(330px, 48vw, 390px); }
+  .hero-compass { top: 35px; left: 50%; width: clamp(320px, 45vw, 390px); }
   .hero-copy { width: 53%; padding-left: 1%; }
   .ship-art { top: 90px; right: 2%; width: 53%; }
   .hero-bottomline { right: 5%; left: 5%; }
@@ -409,7 +409,7 @@ body.motion-ready .stop { transition-delay: calc(var(--stop-index, 0) * 35ms); }
   .hero { display: flex; min-height: 0; flex-direction: column; padding: 20px 6% 25px; }
   .hero-topline { font-size: 7px; }
   .hero-topline span:last-child { text-align: right; }
-  .hero-compass { top: 175px; left: -72px; width: 330px; }
+  .hero-compass { top: 150px; left: 50%; width: 300px; }
   .hero-copy { width: 100%; padding: 54px 2% 0; }
   .hero h1 { font-size: clamp(52px, 12vw, 76px); }
   .hero-description { max-width: 360px; }
