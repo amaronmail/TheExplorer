@@ -1,5 +1,6 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
+const primaryNavLinks = [...primaryNav.querySelectorAll('a[href^="#"]')];
 const yearElement = document.querySelector("#year");
 const themeButtons = document.querySelectorAll("[data-theme-choice]");
 const guruToggle = document.querySelector(".guru-toggle");
@@ -21,6 +22,7 @@ const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const routeStops = [...document.querySelectorAll(".timeline .stop")];
+const routeSummaryCounters = [...document.querySelectorAll(".route-summary strong[data-count-to]")];
 const mapStopControls = [...document.querySelectorAll("[data-map-stop]")];
 const routeMapCanvas = document.querySelector("#route-map-canvas");
 const passageMap = document.querySelector("#route-map");
@@ -39,6 +41,99 @@ const mapCurrentPhotoLink = document.querySelector("#map-current-photo-link");
 const mapCurrentPhotoCredit = document.querySelector("#map-current-photo-credit");
 const mapCurrentPhotoLicense = document.querySelector("#map-current-photo-license");
 const pageProgress = document.querySelector("#voyage-progress-line");
+const visaCountryButtons = [...document.querySelectorAll("[data-visa-country]")];
+const visaDialog = document.querySelector("#visa-dialog");
+const visaDialogClose = document.querySelector("#visa-dialog-close");
+const visaDialogStatus = document.querySelector("#visa-dialog-status");
+const visaDialogFlag = document.querySelector("#visa-dialog-flag");
+const visaDialogTitle = document.querySelector("#visa-dialog-title");
+const visaDialogStamp = document.querySelector(".visa-dialog-stamp");
+const visaDialogStampCode = document.querySelector("#visa-dialog-stamp-code");
+const visaDialogSummary = document.querySelector("#visa-dialog-summary");
+const visaDialogRequirements = document.querySelector("#visa-dialog-requirements");
+const visaDialogSources = document.querySelector("#visa-dialog-sources");
+const visaCountryInfo = {
+  india: {
+    name: "India",
+    stampCode: "IN",
+    stampShape: "round",
+    status: "HOME COUNTRY · NO VISA REQUIRED",
+    summary: "For an Indian citizen travelling on an Indian passport, entry to India does not require a visa.",
+    requirements: [
+      "Carry your valid Indian passport for the journey and return crossing.",
+      "Check the passport's expiry date before travelling; renew it through Passport Seva if needed."
+    ],
+    sources: [
+      { label: "Passport Seva · Government of India", url: "https://www.passportindia.gov.in/psp/" },
+      { label: "Bureau of Immigration · Ministry of Home Affairs", url: "https://boi.mha.gov.in/boi/" }
+    ]
+  },
+  vietnam: {
+    name: "Vietnam",
+    stampCode: "VN",
+    stampShape: "rect",
+    status: "E-VISA REQUIRED BEFORE TRAVEL",
+    summary: "Indian passport holders should obtain a Vietnamese visa before travel. The official e-visa system accepts applications from foreign nationals; an e-visa may be granted for up to 90 days.",
+    requirements: [
+      "Apply through the official Vietnam e-visa portal and wait for approval before departure.",
+      "Use the approved e-visa for the permitted entry window, entry count and length of stay shown on the document.",
+      "Check that passport details on the approval exactly match the passport used at the border."
+    ],
+    sources: [
+      { label: "Vietnam National Electronic Visa system", url: "https://evisa.gov.vn/" }
+    ]
+  },
+  thailand: {
+    name: "Thailand",
+    stampCode: "TH",
+    stampShape: "round",
+    status: "30-DAY TOURISM EXEMPTION · EFFECTIVE 15 SEP 2026",
+    summary: "The Royal Thai Embassy in New Delhi says the 30-day visa exemption for Indian ordinary-passport holders visiting for tourism took effect on 15 September 2026 and remains effective until further announcement.",
+    requirements: [
+      "This exemption is for tourism only and permits a stay of up to 30 days; arrange the appropriate visa before travel for a longer stay or another purpose.",
+      "Submit the Thailand Digital Arrival Card (TDAC) through the official portal within the three days before arrival.",
+      "Recheck the embassy notice close to departure, especially for travel in 2027, because the exemption is subject to further announcement."
+    ],
+    sources: [
+      { label: "Royal Thai Embassy, New Delhi · Visa exemption update", url: "https://newdelhi.thaiembassy.org/en/content/the-revision-of-thailand-s-visa-exemption-and-voa?cate=614489aad04d1e09fa498c92" },
+      { label: "Thailand Digital Arrival Card · Immigration Bureau", url: "https://tdac.immigration.go.th/arrival-card/" },
+      { label: "Official Thailand e-Visa portal", url: "https://www.thaievisa.go.th/" }
+    ]
+  },
+  malaysia: {
+    name: "Malaysia",
+    stampCode: "MY",
+    stampShape: "rect",
+    status: "INDIAN VISA EXEMPTION LISTED THROUGH 31 DEC 2026",
+    summary: "Malaysia Immigration currently lists Indian citizens as visa-exempt until 31 December 2026. Its published notice does not confirm an extension into 2027.",
+    requirements: [
+      "For travel on or before 31 December 2026, check the permitted stay and entry conditions with Immigration Malaysia before departure.",
+      "For travel in 2027, treat visa status as unconfirmed until Malaysia Immigration publishes an extension; if no extension is announced, obtain the required visa before travelling.",
+      "Indian visitors generally need to submit the Malaysia Digital Arrival Card (MDAC) in the three days before arrival; check the official site for exemptions and current instructions."
+    ],
+    sources: [
+      { label: "Immigration Department of Malaysia · Visa requirements by country", url: "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/" },
+      { label: "Malaysia Digital Arrival Card · Immigration Department", url: "https://imigresen-online.imi.gov.my/mdac/main" },
+      { label: "Malaysia eVISA portal", url: "https://malaysiavisa.imi.gov.my/" }
+    ]
+  },
+  indonesia: {
+    name: "Indonesia",
+    stampCode: "ID",
+    stampShape: "round",
+    status: "CONFIRM TOURIST VISA ELIGIBILITY BEFORE TRAVEL",
+    summary: "Indonesia's official visa system checks eligibility by passport nationality, travel purpose and intended stay. Use its live selector for Indian ordinary passports rather than relying on a third-party visa list.",
+    requirements: [
+      "Travel with a passport valid for at least six months from arrival and a return or onward ticket.",
+      "In the official visa selector, choose India, tourism and your planned stay to confirm current eligibility, visa type, fee and documents; obtain any required visa or e-VOA before travel.",
+      "Complete the All Indonesia arrival declaration through the official portal in the three days before arrival, following its latest instructions."
+    ],
+    sources: [
+      { label: "Indonesia Immigration · Official visa selector", url: "https://evisa.imigrasi.go.id/web/visa-selection" },
+      { label: "All Indonesia · Government arrival declaration", url: "https://allindonesia.imigrasi.go.id/" }
+    ]
+  }
+};
 const journeyStops = [
   { city: "New Delhi", region: "India · Journey origin", coordinates: [28.6139, 77.209], photo: "images/cities/new-delhi.jpg", photoAlt: "India Gate in New Delhi", photoTitle: "India Gate, New Delhi", photographer: "Yann", photoSource: "https://commons.wikimedia.org/wiki/File:India_Gate,_New_Delhi.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
   { city: "Ho Chi Minh City", region: "Vietnam · Chapter I", coordinates: [10.8231, 106.6297], photo: "images/cities/ho-chi-minh-city.jpg", photoAlt: "Ho Chi Minh City Hall in Saigon", photoTitle: "Ho Chi Minh City Hall", photographer: "Diego Delso", photoSource: "https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_09.JPG", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
@@ -183,6 +278,56 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+function openVisaDialog(country, button) {
+  visaDialogStatus.textContent = country.status;
+  visaDialogTitle.textContent = country.name;
+  visaDialogStamp.dataset.shape = country.stampShape;
+  visaDialogStampCode.textContent = country.stampCode;
+  const flag = button.querySelector(".country-flag").cloneNode(true);
+  const clipPath = flag.querySelector("clipPath");
+  if (clipPath) {
+    const originalId = clipPath.id;
+    const dialogId = `${originalId}-dialog`;
+    clipPath.id = dialogId;
+    flag.querySelectorAll("[clip-path]").forEach((element) => {
+      if (element.getAttribute("clip-path") === `url(#${originalId})`) {
+        element.setAttribute("clip-path", `url(#${dialogId})`);
+      }
+    });
+  }
+  visaDialogFlag.replaceChildren(flag);
+  visaDialogSummary.textContent = country.summary;
+  visaDialogRequirements.replaceChildren(...country.requirements.map((requirement) => {
+    const item = document.createElement("li");
+    item.textContent = requirement;
+    return item;
+  }));
+  visaDialogSources.replaceChildren(...country.sources.map((source) => {
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = source.label;
+    return link;
+  }));
+  visaDialog.showModal();
+  visaDialogClose.focus();
+}
+
+visaCountryButtons.forEach((button) => {
+  const country = visaCountryInfo[button.dataset.visaCountry];
+  if (!country) {
+    console.error(`Missing entry information for country: ${button.dataset.visaCountry}`);
+    return;
+  }
+  button.addEventListener("click", () => openVisaDialog(country, button));
+});
+
+visaDialogClose.addEventListener("click", () => visaDialog.close());
+visaDialog.addEventListener("click", (event) => {
+  if (event.target === visaDialog) visaDialog.close();
+});
+
 mapStopControls.forEach((control) => {
   control.addEventListener("click", (event) => {
     const index = Number(control.dataset.mapStop);
@@ -307,12 +452,33 @@ routeStops.forEach((stop, index) => {
   stop.style.setProperty("--stop-index", String(index));
 });
 
+function animateRouteSummaryCounters() {
+  routeSummaryCounters.forEach((counter) => {
+    const target = Number(counter.dataset.countTo);
+    const duration = 1300;
+    let startTime = null;
+    const updateCounter = (timestamp) => {
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const value = progress === 1 ? target : Math.floor(target * easedProgress);
+      counter.textContent = value < 10 ? `0${value}` : String(value);
+      if (progress < 1) window.requestAnimationFrame(updateCounter);
+    };
+    window.requestAnimationFrame(updateCounter);
+  });
+}
+
 if ("IntersectionObserver" in window && !reduceMotion.matches) {
   document.body.classList.add("motion-ready");
+  routeSummaryCounters.forEach((counter) => {
+    counter.textContent = "00";
+  });
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-visible");
+      if (entry.target.classList.contains("prologue")) animateRouteSummaryCounters();
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.12 });
@@ -360,6 +526,28 @@ window.addEventListener("resize", updateVoyageProgress);
 updateVoyageProgress();
 initializeGeographicMap();
 
+let lastClickedPrimaryNavLink = null;
+function setActivePrimaryNavLink(activeLink) {
+  primaryNavLinks.forEach((link) => {
+    const isCurrent = link === activeLink;
+    link.classList.toggle("is-current", isCurrent);
+    if (isCurrent) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function syncActivePrimaryNavLink() {
+  const hashLink = primaryNavLinks.find((link) => link.hash === window.location.hash);
+  const activeLink = lastClickedPrimaryNavLink && lastClickedPrimaryNavLink.hash === window.location.hash
+    ? lastClickedPrimaryNavLink
+    : hashLink;
+  lastClickedPrimaryNavLink = null;
+  setActivePrimaryNavLink(activeLink);
+}
+
+syncActivePrimaryNavLink();
+window.addEventListener("hashchange", syncActivePrimaryNavLink);
+
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -368,7 +556,12 @@ menuToggle.addEventListener("click", () => {
 });
 
 primaryNav.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
+  const link = event.target.closest("a");
+  if (link) {
+    if (primaryNavLinks.includes(link)) {
+      lastClickedPrimaryNavLink = link;
+      setActivePrimaryNavLink(link);
+    }
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
     primaryNav.classList.remove("is-open");
