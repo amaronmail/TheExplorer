@@ -14,28 +14,28 @@
   <script src="assets/vendor/three.min.js" defer></script>
   <script src="ocean-3d.js?v=4" defer></script>
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-  <script src="script.js?v=30" defer></script>
+  <script src="script.js?v=31" defer></script>
 </head>
 <body>
   <div class="voyage-progress" aria-hidden="true"><span id="voyage-progress-line"></span></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="askamar THE EXPLORER, home">
-      <span class="brand-mark" aria-hidden="true">a</span>
+      <img class="brand-logo" src="images/brand-logo.png" alt="">
       <span class="brand-name">askamar <small>THE EXPLORER</small></span>
     </a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
       <span></span><span></span>
     </button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a class="nav-link" href="#route">Follow the passage <span aria-hidden="true">↘</span></a>
-      <a href="#field-notes">Field notes</a>
-      <a href="#guestbook">Leave a note</a>
-      <a href="#last-stop">The next horizon</a>
       <a class="nav-link youtube-nav-link" href="#youtube-feature" aria-label="Explore the YouTube videos from @askamar" title="Explore on YouTube">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12s0 3.5.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12s0-3.5-.5-5.8Z"/><path fill="#fff" d="m9.6 15.6 6.3-3.6-6.3-3.6z"/></svg>
         <span class="youtube-handle">@askamar</span>
         <span aria-hidden="true">↗</span>
       </a>
+      <a class="nav-link" href="#route">Follow the passage <span aria-hidden="true">↘</span></a>
+      <a href="#field-notes">Find notes</a>
+      <a href="#last-stop">The next horizon</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="theme-switch" role="group" aria-label="Color theme">
       <button class="theme-choice" type="button" data-theme-choice="bright" aria-label="Bright theme" title="Bright" aria-pressed="false">
@@ -145,7 +145,8 @@
         <p class="route-intro">A route made for seeing the in-between: city mornings, long-distance miles, border crossings and an island landing. Follow the line south and east.</p>
       </div>
       <div class="country-ribbon reveal" aria-label="Countries on this journey">
-        <button class="country-ribbon-item" type="button" data-visa-country="india" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show India entry requirements for an Indian passport">
+        <button class="country-ribbon-item" type="button" data-visa-country="india" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show India entry requirements for an Indian passport" aria-describedby="country-coordinates-india">
+          <span class="country-ribbon-number">01</span>
           <svg class="country-flag" viewBox="0 0 90 60" aria-hidden="true">
             <defs>
               <clipPath id="india-flag-clip"><path d="M8 11Q43 7 79 12v37Q43 45 8 50z"/></clipPath>
@@ -161,9 +162,11 @@
             </g>
             <path class="country-flag-outline" d="M8 11Q43 7 79 12v37Q43 45 8 50z"/>
           </svg>
-          <span class="country-ribbon-copy"><i>01</i><span>INDIA</span></span>
+          <span class="country-ribbon-copy"><span>INDIA</span></span>
+          <span class="country-ribbon-coordinates" id="country-coordinates-india"><span>NEW DELHI</span><span>28.6139° N · 77.2090° E</span><span class="country-ribbon-local-time"><span>LOCAL TIME</span><time data-country-time data-time-zone="Asia/Kolkata"></time></span></span>
         </button>
-        <button class="country-ribbon-item" type="button" data-visa-country="vietnam" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Vietnam entry requirements for an Indian passport">
+        <button class="country-ribbon-item" type="button" data-visa-country="vietnam" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Vietnam entry requirements for an Indian passport" aria-describedby="country-coordinates-vietnam">
+          <span class="country-ribbon-number">02</span>
           <svg class="country-flag" viewBox="0 0 90 60" aria-hidden="true">
             <defs>
               <clipPath id="vietnam-flag-clip"><path d="M8 11Q43 7 79 12v37Q43 45 8 50z"/></clipPath>
@@ -176,9 +179,11 @@
             </g>
             <path class="country-flag-outline" d="M8 11Q43 7 79 12v37Q43 45 8 50z"/>
           </svg>
-          <span class="country-ribbon-copy"><i>02</i><span>VIETNAM</span></span>
+          <span class="country-ribbon-copy"><span>VIETNAM</span></span>
+          <span class="country-ribbon-coordinates" id="country-coordinates-vietnam"><span>HANOI</span><span>21.0285° N · 105.8542° E</span><span class="country-ribbon-local-time"><span>LOCAL TIME</span><time data-country-time data-time-zone="Asia/Ho_Chi_Minh"></time></span></span>
         </button>
-        <button class="country-ribbon-item" type="button" data-visa-country="thailand" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Thailand entry requirements for an Indian passport">
+        <button class="country-ribbon-item" type="button" data-visa-country="thailand" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Thailand entry requirements for an Indian passport" aria-describedby="country-coordinates-thailand">
+          <span class="country-ribbon-number">03</span>
           <svg class="country-flag" viewBox="0 0 90 60" aria-hidden="true">
             <defs>
               <clipPath id="thailand-flag-clip"><path d="M8 11Q43 7 79 12v37Q43 45 8 50z"/></clipPath>
@@ -192,9 +197,11 @@
             </g>
             <path class="country-flag-outline" d="M8 11Q43 7 79 12v37Q43 45 8 50z"/>
           </svg>
-          <span class="country-ribbon-copy"><i>03</i><span>THAILAND</span></span>
+          <span class="country-ribbon-copy"><span>THAILAND</span></span>
+          <span class="country-ribbon-coordinates" id="country-coordinates-thailand"><span>BANGKOK</span><span>13.7563° N · 100.5018° E</span><span class="country-ribbon-local-time"><span>LOCAL TIME</span><time data-country-time data-time-zone="Asia/Bangkok"></time></span></span>
         </button>
-        <button class="country-ribbon-item" type="button" data-visa-country="malaysia" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Malaysia entry requirements for an Indian passport">
+        <button class="country-ribbon-item" type="button" data-visa-country="malaysia" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Malaysia entry requirements for an Indian passport" aria-describedby="country-coordinates-malaysia">
+          <span class="country-ribbon-number">04</span>
           <svg class="country-flag" viewBox="0 0 90 60" aria-hidden="true">
             <defs>
               <clipPath id="malaysia-flag-clip"><path d="M8 11Q43 7 79 12v37Q43 45 8 50z"/></clipPath>
@@ -210,9 +217,11 @@
             </g>
             <path class="country-flag-outline" d="M8 11Q43 7 79 12v37Q43 45 8 50z"/>
           </svg>
-          <span class="country-ribbon-copy"><i>04</i><span>MALAYSIA</span></span>
+          <span class="country-ribbon-copy"><span>MALAYSIA</span></span>
+          <span class="country-ribbon-coordinates" id="country-coordinates-malaysia"><span>KUALA LUMPUR</span><span>3.1390° N · 101.6869° E</span><span class="country-ribbon-local-time"><span>LOCAL TIME</span><time data-country-time data-time-zone="Asia/Kuala_Lumpur"></time></span></span>
         </button>
-        <button class="country-ribbon-item" type="button" data-visa-country="indonesia" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Indonesia entry requirements for an Indian passport">
+        <button class="country-ribbon-item" type="button" data-visa-country="indonesia" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show Indonesia entry requirements for an Indian passport" aria-describedby="country-coordinates-indonesia">
+          <span class="country-ribbon-number">05</span>
           <svg class="country-flag" viewBox="0 0 90 60" aria-hidden="true">
             <defs>
               <clipPath id="indonesia-flag-clip"><path d="M8 11Q43 7 79 12v37Q43 45 8 50z"/></clipPath>
@@ -224,7 +233,8 @@
             </g>
             <path class="country-flag-outline" d="M8 11Q43 7 79 12v37Q43 45 8 50z"/>
           </svg>
-          <span class="country-ribbon-copy"><i>05</i><span>INDONESIA</span></span>
+          <span class="country-ribbon-copy"><span>INDONESIA</span></span>
+          <span class="country-ribbon-coordinates" id="country-coordinates-indonesia"><span>JAKARTA</span><span>6.2088° S · 106.8456° E</span><span class="country-ribbon-local-time"><span>LOCAL TIME</span><time data-country-time data-time-zone="Asia/Jakarta"></time></span></span>
         </button>
       </div>
       <p class="visa-ribbon-hint">SELECT A FLAG FOR VISA &amp; IMMIGRATION NOTES · INDIAN PASSPORT</p>
@@ -648,13 +658,13 @@
     </section>
 
     <section class="guru-banner reveal" aria-labelledby="guru-title">
-      <div class="guru-seal" aria-hidden="true"><span>✳</span><small>GO</small></div>
+      <button class="guru-seal" type="button" aria-label="Toggle Vasco da Gama's story" aria-expanded="false" aria-controls="guru-story"><span aria-hidden="true">✳</span><small>GO</small></button>
       <div class="guru-copy">
         <p class="eyebrow">TRAVEL GURU · INSPIRED BY</p>
         <h2 id="guru-title">
           <button class="guru-toggle" type="button" aria-expanded="false" aria-controls="guru-story">
             <span class="guru-toggle-title">Vasco da Gama</span>
-            <span class="guru-toggle-hint"><span class="guru-hint-closed">HOVER · CLICK FOR HIS STORY</span><span class="guru-hint-open">CLOSE THE STORY</span><span aria-hidden="true">↗</span></span>
+            <span class="guru-toggle-hint"><span class="guru-hint-closed">CLICK FOR HIS STORY</span><span class="guru-hint-open">CLOSE THE STORY</span><span aria-hidden="true">↗</span></span>
           </button>
         </h2>
       </div>
@@ -707,18 +717,51 @@
           </figure>
         </div>
         <div class="guru-story-copy">
+          <svg class="guru-story-flag-defs" aria-hidden="true" focusable="false">
+            <symbol id="guru-flag-portugal" viewBox="0 0 30 20">
+              <rect width="30" height="20" fill="#ff0000"/>
+              <rect width="12" height="20" fill="#006600"/>
+              <circle cx="12" cy="10" r="3.5" fill="#ffcc00"/>
+              <path d="M10 7.3h4v5.2l-2 1.4-2-1.4z" fill="#ff0000" stroke="#fff" stroke-width=".45"/>
+              <path d="M11 8.6h2m-2 1.5h2m-2 1.5h2" stroke="#fff" stroke-width=".45"/>
+            </symbol>
+            <symbol id="guru-flag-south-africa" viewBox="0 0 30 20">
+              <rect width="30" height="20" fill="#002395"/>
+              <path d="M0 0h30v8H14z" fill="#de3831"/>
+              <path d="M0 1.5 15 10h15M0 18.5 15 10" fill="none" stroke="#fff" stroke-width="7"/>
+              <path d="M0 1.5 15 10h15M0 18.5 15 10" fill="none" stroke="#007a4d" stroke-width="3.5"/>
+              <path d="m0 0 15 10L0 20z" fill="#ffb81c"/>
+              <path d="m0 3 10.5 7L0 17z" fill="#000"/>
+            </symbol>
+            <symbol id="guru-flag-mozambique" viewBox="0 0 30 20">
+              <rect width="30" height="5" fill="#009739"/>
+              <rect y="5" width="30" height="1" fill="#fff"/>
+              <rect y="6" width="30" height="7" fill="#000"/>
+              <rect y="13" width="30" height="1" fill="#fff"/>
+              <rect y="14" width="30" height="6" fill="#fce100"/>
+              <path d="M0 0 12 10 0 20z" fill="#d21034"/>
+              <path d="m5.1 6.4.9 2 2.2.2-1.7 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1L2 8.6l2.2-.2z" fill="#fce100"/>
+            </symbol>
+            <symbol id="guru-flag-india" viewBox="0 0 30 20">
+              <rect width="30" height="6.67" fill="#ff9933"/>
+              <rect y="6.67" width="30" height="6.66" fill="#fff"/>
+              <rect y="13.33" width="30" height="6.67" fill="#138808"/>
+              <circle cx="15" cy="10" r="2.1" fill="none" stroke="#000080" stroke-width=".55"/>
+              <path d="M15 7.9v4.2m-2.1-2.1h4.2m-3.6-1.5 3 3m0-3-3 3" stroke="#000080" stroke-width=".35"/>
+            </symbol>
+          </svg>
           <p class="eyebrow">THE NAVIGATOR · THE ROUTE · THE CONSEQUENCES</p>
           <h3>A daring passage into a world already connected</h3>
           <p>On 8 July 1497, King Manuel I entrusted da Gama with four vessels and about 170 men to reach India's spice ports by sailing around Africa. The fleet included the <em>São Gabriel</em>, <em>São Rafael</em> and <em>Berrio</em>, alongside a stores ship. This was not a lone adventurer's quest: it was a crown-backed mission carried by captains, sailors, navigators and local maritime experts.</p>
           <ol class="guru-story-timeline" aria-label="Vasco da Gama timeline">
-            <li><time datetime="1469" title="Approximate birth year">c. 1469</time><div><span class="guru-story-place">Sines · Kingdom of Portugal (modern Portugal)</span><span>Birth of Vasco da Gama</span></div></li>
-            <li><time datetime="1497-07-08">8 JUL 1497</time><div><span class="guru-story-place">Lisbon · Portugal</span><span>Leaves Lisbon with four ships</span></div></li>
-            <li><time datetime="1497-11-22">22 NOV 1497</time><div><span class="guru-story-place">Cape of Good Hope · modern South Africa</span><span>Rounds the Cape of Good Hope</span></div></li>
-            <li><time datetime="1498-03">MAR 1498</time><div><span class="guru-story-place">Mozambique Island · modern Mozambique</span><span>Reaches Mozambique</span></div></li>
-            <li><time datetime="1498-05">MAY 1498</time><div><span class="guru-story-place">Calicut (Kozhikode) · India</span><span>Arrives at Calicut</span></div></li>
-            <li><time datetime="1499-09">SEP 1499</time><div><span class="guru-story-place">Lisbon · Portugal</span><span>Da Gama returns to Lisbon</span></div></li>
-            <li><time datetime="1502">1502</time><div><span class="guru-story-place">Portugal · East Africa · India</span><span>Commands a second armada</span></div></li>
-            <li><time datetime="1524-12-24">24 DEC 1524</time><div><span class="guru-story-place">Kochi · Kingdom of Cochin (modern India)</span><span>Dies in Kochi as viceroy</span></div></li>
+            <li><time datetime="1469" title="Approximate birth year">c. 1469</time><div><span class="guru-story-place">Sines · Kingdom of Portugal (modern Portugal)<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of Portugal"><use href="#guru-flag-portugal"/></svg></span><span>Birth of Vasco da Gama</span></div></li>
+            <li><time datetime="1497-07-08">8 JUL 1497</time><div><span class="guru-story-place">Lisbon · Portugal<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of Portugal"><use href="#guru-flag-portugal"/></svg></span><span>Leaves Lisbon with four ships</span></div></li>
+            <li><time datetime="1497-11-22">22 NOV 1497</time><div><span class="guru-story-place">Cape of Good Hope · modern South Africa<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of South Africa"><use href="#guru-flag-south-africa"/></svg></span><span>Rounds the Cape of Good Hope</span></div></li>
+            <li><time datetime="1498-03">MAR 1498</time><div><span class="guru-story-place">Mozambique Island · modern Mozambique<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of Mozambique"><use href="#guru-flag-mozambique"/></svg></span><span>Reaches Mozambique</span></div></li>
+            <li><time datetime="1498-05">MAY 1498</time><div><span class="guru-story-place">Calicut (Kozhikode) · India<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of India"><use href="#guru-flag-india"/></svg></span><span>Arrives at Calicut</span></div></li>
+            <li><time datetime="1499-09">SEP 1499</time><div><span class="guru-story-place">Lisbon · Portugal<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of Portugal"><use href="#guru-flag-portugal"/></svg></span><span>Da Gama returns to Lisbon</span></div></li>
+            <li><time datetime="1502">1502</time><div><span class="guru-story-place">Portugal<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of Portugal"><use href="#guru-flag-portugal"/></svg> · East Africa · India<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of India"><use href="#guru-flag-india"/></svg></span><span>Commands a second armada</span></div></li>
+            <li><time datetime="1524-12-24">24 DEC 1524</time><div><span class="guru-story-place">Kochi · Kingdom of Cochin (modern India)<svg class="guru-story-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of India"><use href="#guru-flag-india"/></svg></span><span>Dies in Kochi as viceroy</span></div></li>
           </ol>
           <div class="guru-story-chapters">
             <article>
@@ -744,13 +787,27 @@
       </div>
     </section>
 
-    <section class="guestbook-section" id="guestbook" aria-labelledby="guestbook-title">
+    <section class="guestbook-section" id="contact" aria-labelledby="guestbook-title">
+      <span id="guestbook" class="section-anchor" aria-hidden="true"></span>
       <div class="guestbook-layout">
         <div class="guestbook-intro">
           <p class="eyebrow">NOTES FROM THE ROAD</p>
           <h2 id="guestbook-title">Leave a note for the next traveller.</h2>
           <p>Share a question, a useful tip, or a thought from your own road.</p>
           <p class="guestbook-privacy"><strong>Saved only in this browser:</strong> your note stays on this device. It is not sent to the website or shared with other visitors.</p>
+          <div class="contact-actions" aria-label="Other ways to get in touch">
+            <a class="contact-action" href="mailto:amaronmail@rediffmail.com" aria-label="Email amaronmail@rediffmail.com">
+              <span class="rediffmail-logo" aria-hidden="true">r</span>
+              <span>amaronmail@rediffmail.com</span>
+            </a>
+            <a class="contact-action" href="https://www.youtube.com/watch?v=Y1UVezy5pl4" target="_blank" rel="noopener noreferrer" aria-label="Comment on an Askamar YouTube video">
+              <svg class="youtube-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12s0 3.5.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12s0-3.5-.5-5.8Z"/>
+                <path fill="#fff" d="m9.6 15.6 6.3-3.6-6.3-3.6z"/>
+              </svg>
+              <span>Comment on YouTube video</span>
+            </a>
+          </div>
         </div>
         <div class="guestbook-panel">
           <form class="guestbook-form" id="guestbook-form">
@@ -769,32 +826,38 @@
             <button class="guestbook-submit" type="submit">Save my note <span aria-hidden="true">↗</span></button>
           </form>
           <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
-          <hr class="guestbook-divider">
-          <article class="guestbook-example" aria-label="Example guestbook message">
-            <p class="guestbook-example-label">EXAMPLE ONLY · NOT A REAL TRAVELLER REVIEW</p>
-            <div class="guestbook-entry-header">
-              <div class="guestbook-entry-identity">
-                <h4>Example traveller</h4>
-                <span>Country: Malaysia</span>
-              </div>
-            </div>
-            <p>The overnight bus from Bangkok to Hat Yai was a long ride, but the morning food stalls made it worthwhile. Carry water and check the latest departure times before you go.</p>
-          </article>
-          <div class="guestbook-notes" role="region" aria-labelledby="guestbook-notes-title">
-            <div class="guestbook-notes-heading">
-              <h3 id="guestbook-notes-title">Notes in this browser</h3>
-              <span id="guestbook-count">0 notes</span>
-            </div>
-            <p class="guestbook-empty" id="guestbook-empty">No notes yet. Leave the first one for the road ahead.</p>
-            <ol class="guestbook-list" id="guestbook-list" aria-label="Saved notes"></ol>
-          </div>
         </div>
+      </div>
+      <hr class="guestbook-comments-divider">
+      <div class="guestbook-notes" role="region" aria-labelledby="guestbook-notes-title">
+        <div class="guestbook-notes-heading">
+          <h3 id="guestbook-notes-title">Traveller comments</h3>
+          <span id="guestbook-count">1 note</span>
+        </div>
+        <p class="guestbook-empty" id="guestbook-empty" hidden>No notes yet. Leave the first one for the road ahead.</p>
+        <ol class="guestbook-list" id="guestbook-list" aria-label="Saved notes">
+          <li class="guestbook-entry">
+            <article>
+              <header class="guestbook-entry-header">
+                <div class="guestbook-entry-identity">
+                  <h4>Example traveller</h4>
+                  <span class="guestbook-entry-country">Country: Malaysia</span>
+                </div>
+                <time datetime="2026-12-01">Sample comment</time>
+              </header>
+              <p>The overnight bus from Bangkok to Hat Yai was a long ride, but the morning food stalls made it worthwhile. Carry water and check the latest departure times before you go.</p>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">a</span><span class="brand-name">askamar <small>THE EXPLORER</small></span></a>
+    <div class="site-footer-brand-group">
+      <a class="brand" href="#home"><img class="brand-logo" src="images/brand-logo.png" alt=""><span class="brand-name">askamar <small>THE EXPLORER</small></span></a>
+      <span class="site-footer-made">Made with <span role="img" aria-label="love">❤️</span> in India<svg class="site-footer-india-flag" viewBox="0 0 30 20" role="img" aria-label="Flag of India"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.1" fill="none" stroke="#000080" stroke-width=".55"/><path d="M15 7.9v4.2m-2.1-2.1h4.2m-3.6-1.5 3 3m0-3-3 3" stroke="#000080" stroke-width=".35"/></svg></span>
+    </div>
     <p>DRAWN WITH CURIOSITY · BUILT FOR THE LONG WAY</p>
     <span>© <span id="year"></span> askamar</span>
   </footer>

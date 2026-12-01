@@ -3,7 +3,29 @@ const primaryNav = document.querySelector(".primary-nav");
 const primaryNavLinks = [...primaryNav.querySelectorAll('a[href^="#"]')];
 const yearElement = document.querySelector("#year");
 const themeButtons = document.querySelectorAll("[data-theme-choice]");
+const countryTimeElements = [...document.querySelectorAll("[data-country-time]")];
+const countryTimeFormatters = countryTimeElements.map((element) => {
+  const timeZone = element.dataset.timeZone;
+  if (!timeZone) throw new Error("Country clock is missing its time zone.");
+  return new Intl.DateTimeFormat(undefined, {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZoneName: "short"
+  });
+});
+function updateCountryLocalTimes() {
+  const now = new Date();
+  const timestamp = now.toISOString();
+  countryTimeElements.forEach((element, index) => {
+    element.textContent = countryTimeFormatters[index].format(now);
+    element.dateTime = timestamp;
+  });
+}
+updateCountryLocalTimes();
+window.setInterval(updateCountryLocalTimes, 60_000);
 const guruToggle = document.querySelector(".guru-toggle");
+const guruSeal = document.querySelector(".guru-seal");
 const guruStory = document.querySelector("#guru-story");
 const guestbookForm = document.querySelector("#guestbook-form");
 const guestbookName = document.querySelector("#guestbook-name");
@@ -568,14 +590,19 @@ primaryNav.addEventListener("click", (event) => {
   }
 });
 
-guruToggle.addEventListener("click", () => {
+function toggleGuruStory() {
   const isExpanded = guruToggle.getAttribute("aria-expanded") === "true";
-  guruToggle.setAttribute("aria-expanded", String(!isExpanded));
+  const isOpening = isExpanded === false;
+  guruToggle.setAttribute("aria-expanded", String(isOpening));
+  guruSeal.setAttribute("aria-expanded", String(isOpening));
   guruStory.hidden = isExpanded;
-  if (!isExpanded) {
+  if (isOpening) {
     guruStory.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "nearest" });
   }
-});
+}
+
+guruToggle.addEventListener("click", toggleGuruStory);
+guruSeal.addEventListener("click", toggleGuruStory);
 
 function isGuestbookMessage(entry) {
   return entry
@@ -637,13 +664,16 @@ function saveGuestbookMessages(messages) {
 let guestbookMessages = loadGuestbookMessages();
 
 function renderGuestbookMessages() {
-  guestbookList.replaceChildren();
-  guestbookCount.textContent = `${guestbookMessages.length} ${guestbookMessages.length === 1 ? "note" : "notes"}`;
-  guestbookEmpty.hidden = guestbookMessages.length > 0;
+  guestbookList.querySelectorAll("[data-saved-note]").forEach((item) => item.remove());
+
+  const totalNotes = guestbookMessages.length + 1;
+  guestbookCount.textContent = `${totalNotes} ${totalNotes === 1 ? "note" : "notes"}`;
+  guestbookEmpty.hidden = true;
 
   guestbookMessages.slice().reverse().forEach((message) => {
     const item = document.createElement("li");
     item.className = "guestbook-entry";
+    item.dataset.savedNote = "true";
 
     const article = document.createElement("article");
     const header = document.createElement("header");
