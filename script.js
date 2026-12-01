@@ -1,6 +1,13 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
 const primaryNavLinks = [...primaryNav.querySelectorAll('a[href^="#"]')];
+const siteSearchToggle = document.querySelector("#site-search-toggle");
+const siteSearchDialog = document.querySelector("#site-search-dialog");
+const siteSearchClose = document.querySelector("#site-search-close");
+const siteSearchForm = document.querySelector(".site-search-form");
+const siteSearchInput = document.querySelector("#site-search-input");
+const siteSearchStatus = document.querySelector("#site-search-status");
+const siteSearchResults = document.querySelector("#site-search-results");
 const yearElement = document.querySelector("#year");
 const themeButtons = document.querySelectorAll("[data-theme-choice]");
 const countryTimeElements = [...document.querySelectorAll("[data-country-time]")];
@@ -588,6 +595,83 @@ primaryNav.addEventListener("click", (event) => {
     menuToggle.setAttribute("aria-label", "Open navigation");
     primaryNav.classList.remove("is-open");
   }
+});
+
+let siteSearchMatches = [];
+
+function normalizeSearchText(text) {
+  return text.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function updateSiteSearch() {
+  const query = normalizeSearchText(siteSearchInput.value.trim());
+  siteSearchResults.replaceChildren();
+  siteSearchMatches = [];
+
+  if (!query) {
+    siteSearchStatus.textContent = "Search all the notes and stops on this page.";
+    return;
+  }
+
+  const terms = query.split(/\s+/);
+  const searchableElements = document.querySelectorAll(
+    "main h1, main h2, main h3, main h4, main p, main li, main label, main figcaption, main .country-ribbon-item, main .youtube-video-card, .site-footer p, .site-footer > span, .site-footer-made"
+  );
+  const allMatches = [...searchableElements].filter((element) => {
+    if (element.closest("dialog")) return false;
+    const hiddenAncestor = element.closest("[hidden]");
+    if (hiddenAncestor && !guruStory.contains(element)) return false;
+    const text = normalizeSearchText(element.textContent);
+    return text && terms.every((term) => text.includes(term));
+  });
+  const matches = allMatches.slice(0, 20);
+
+  siteSearchMatches = matches;
+  siteSearchStatus.textContent = matches.length
+    ? `${matches.length}${allMatches.length > matches.length ? "+" : ""} ${matches.length === 1 ? "match" : "matches"} found.`
+    : "No matches found. Try another word or place.";
+
+  matches.forEach((element, index) => {
+    const section = element.closest("section");
+    const heading = section && section.querySelector("h1, h2, h3, h4");
+    const item = document.createElement("li");
+    const result = document.createElement("button");
+    const title = document.createElement("strong");
+    const snippet = document.createElement("span");
+    const text = element.textContent.trim().replace(/\s+/g, " ");
+
+    result.type = "button";
+    result.dataset.searchResult = String(index);
+    title.textContent = heading ? heading.textContent.trim().replace(/\s+/g, " ") : "Page content";
+    snippet.textContent = text.length > 180 ? `${text.slice(0, 177)}…` : text;
+    result.append(title, snippet);
+    item.append(result);
+    siteSearchResults.append(item);
+  });
+}
+
+siteSearchToggle.addEventListener("click", () => {
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation");
+  primaryNav.classList.remove("is-open");
+  siteSearchDialog.showModal();
+  siteSearchInput.focus();
+});
+
+siteSearchClose.addEventListener("click", () => siteSearchDialog.close());
+siteSearchForm.addEventListener("submit", (event) => event.preventDefault());
+siteSearchInput.addEventListener("input", updateSiteSearch);
+
+siteSearchResults.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  const result = event.target.closest("[data-search-result]");
+  if (!result) return;
+
+  const target = siteSearchMatches[Number(result.dataset.searchResult)];
+  if (!target) return;
+  if (guruStory.contains(target) && guruStory.hidden) toggleGuruStory();
+  siteSearchDialog.close();
+  target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
 });
 
 function toggleGuruStory() {
