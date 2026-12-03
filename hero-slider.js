@@ -23,26 +23,8 @@
   const prev = hero.querySelector('[data-hero-prev]');
   const next = hero.querySelector('[data-hero-next]');
   let active = 0;
-  let carouselPosition = 0;
   let timer = null;
-  let resetTimer = null;
   let touchStart = null;
-  const originals = cards.length;
-  const step = () => {
-    const card = stack.querySelector('[data-hero-slide]');
-    if (!card) return 0;
-    const style = getComputedStyle(stack);
-    return card.getBoundingClientRect().width + (parseFloat(style.columnGap || style.gap) || 0);
-  };
-  // Clone the first three cards so the continuous loop never shows an empty gap.
-  cards.slice(0, 3).forEach((card) => {
-    const clone = card.cloneNode(true);
-    clone.removeAttribute('data-clone');
-    clone.dataset.clone = 'true';
-    clone.setAttribute('aria-hidden', 'true');
-    clone.tabIndex = -1;
-    stack.appendChild(clone);
-  });
   function show(index, scrollCard = true) {
     active = (index + slides.length) % slides.length;
     const slide = slides[active];
@@ -52,15 +34,22 @@
     subtitle.textContent = slide.subtitle;
     count.textContent = String(active + 1).padStart(2, '0');
     hero.style.setProperty('--hero-image', `url("${slide.image}")`);
-    stack.querySelectorAll('[data-hero-slide]').forEach((card) => {
-      const selected = Number(card.dataset.heroSlide) === active;
-      card.classList.toggle('is-active', selected && !card.dataset.clone);
-      if (!card.dataset.clone) card.setAttribute('aria-pressed', String(selected));
+    cards.forEach((card, cardIndex) => {
+      const selected = cardIndex === active;
+      const previous = cardIndex === (active - 1 + slides.length) % slides.length;
+      const nextCard = cardIndex === (active + 1) % slides.length;
+      card.classList.toggle('is-active', selected);
+      card.classList.toggle('is-neighbor-left', previous);
+      card.classList.toggle('is-neighbor-right', nextCard);
+      card.setAttribute('aria-pressed', String(selected));
     });
     hero.querySelector('.hero-side-number').textContent = String(active + 1).padStart(2, '0');
     if (scrollCard) {
-      const target = stack.querySelector(`[data-hero-slide="${active}"]:not([data-clone])`);
-      if (target) stack.scrollTo({ left: active * step(), behavior: 'smooth' });
+      const target = cards[active];
+      if (target) {
+        const left = target.offsetLeft - (stack.clientWidth - target.offsetWidth) / 2;
+        stack.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
     }
   }
   function pause() { if (timer) clearInterval(timer); timer = null; }
@@ -70,26 +59,11 @@
     timer = setInterval(() => advance(1, true), 3200);
   }
   function advance(direction, fromAuto = false) {
-    if (resetTimer) clearTimeout(resetTimer);
-    if (direction < 0 && carouselPosition === 0) {
-      carouselPosition = originals;
-      stack.scrollTo({ left: originals * step(), behavior: 'instant' });
-    }
-    carouselPosition += direction;
-    stack.scrollTo({ left: carouselPosition * step(), behavior: 'smooth' });
-    if (carouselPosition >= originals) {
-      resetTimer = setTimeout(() => {
-        carouselPosition = 0;
-        stack.scrollTo({ left: 0, behavior: 'instant' });
-      }, 650);
-    }
-    const logical = ((carouselPosition % originals) + originals) % originals;
-    show(logical, false);
+    show(active + direction, true);
     if (!fromAuto) { pause(); start(); }
   }
   cards.forEach((card) => card.addEventListener('click', () => {
     const index = Number(card.dataset.heroSlide);
-    carouselPosition = index;
     show(index, true);
     pause(); start();
   }));
@@ -102,6 +76,6 @@
     if (Math.abs(delta) > 45) advance(delta < 0 ? 1 : -1);
     touchStart = null; start();
   }, { passive:true });
-  show(0, false);
+  show(0, true);
   start();
 })();
