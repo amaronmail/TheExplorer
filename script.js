@@ -289,9 +289,10 @@ const journeyLegs = [
 const routeMarkers = [];
 const routeLegLayers = [];
 let geographicMap = null;
-let selectedTheme = "pc";
+let selectedTheme = "night";
 
 yearElement.textContent = new Date().getFullYear();
+applyTheme("night");
 
 function applyTheme(theme) {
   selectedTheme = theme;

@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="pc" data-palette="bright">
+<html lang="en" data-theme="night" data-palette="night">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3eddd">
-  <meta name="description" content="Follow askamar's illustrated route from Ho Chi Minh City through Vietnam, Thailand and Malaysia to Batam, Indonesia.">
-  <title>askamar THE EXPLORER | A Southeast Asia Passage</title>
+  <meta name="theme-color" content="#071a24">
+  <meta name="description" content="Explore askamar THE EXPLORER: a cinematic travel journal following a real Southeast Asia journey through Vietnam, Thailand, Malaysia and Indonesia.">
+  <title>askamar THE EXPLORER | Your Next Adventure Starts Here</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=85">
+  <link rel="stylesheet" href="styles.css?v=124">
   <script src="assets/vendor/three.min.js" defer></script>
   <script src="ocean-3d.js?v=4" defer></script>
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-  <script src="script.js?v=38" defer></script>
+  <script src="script.js?v=39" defer></script>
+  <script src="hero-slider.js?v=4" defer></script>
 </head>
 <body>
   <div class="voyage-progress" aria-hidden="true"><span id="voyage-progress-line"></span></div>
@@ -46,11 +47,11 @@
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.3"/><path d="M10 1.8v2m0 12.4v2M1.8 10h2m12.4 0h2M4.2 4.2l1.4 1.4m8.8 8.8 1.4 1.4m0-11.6-1.4 1.4M5.6 14.4l-1.4 1.4"/></svg>
         <span>Bright</span>
       </button>
-      <button class="theme-choice" type="button" data-theme-choice="night" data-tooltip="Night" aria-label="Night theme" aria-pressed="false">
+      <button class="theme-choice" type="button" data-theme-choice="night" data-tooltip="Night" aria-label="Night theme" aria-pressed="true">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7.2 7.2 0 1 0 8.8 8.8Z"/></svg>
         <span>Night</span>
       </button>
-      <button class="theme-choice" type="button" data-theme-choice="pc" data-tooltip="PC theme" aria-label="Match PC theme" aria-pressed="true">
+      <button class="theme-choice" type="button" data-theme-choice="pc" data-tooltip="PC theme" aria-label="Match PC theme" aria-pressed="false">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.3" y="3" width="15.4" height="10.5" rx="1.5"/><path d="M7 17h6m-3-3.5V17"/></svg>
         <span>PC</span>
       </button>
@@ -71,78 +72,46 @@
   </dialog>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-topline"><span>FIELD JOURNAL No. 01</span><span>FIVE COUNTRIES · ONE OPEN ROAD</span></div>
-      <svg class="hero-compass" viewBox="-140 -140 280 280" aria-hidden="true">
-        <g class="hero-compass-rose">
-          <g fill="none" stroke="#c7a64a" stroke-width="1.15">
-            <circle r="112"/><circle r="94"/>
-            <path d="M0-112V112M-112 0H112M-79-79l158 158M79-79l-158 158"/>
-            <path d="M0-104 20-24 0 18-20-24ZM0 104l-20-80L0-18l20 80ZM104 0l-80 20L-18 0l80-20ZM-104 0l80-20L18 0l-80 20Z"/>
-            <path d="M0-70 10-24 0-10-10-24ZM0 70l-10-46L0 10l10 46ZM70 0l-46 10L10 0l46-10ZM-70 0l46-10L-10 0l-46 10Z" fill="#c7a64a" stroke="none"/>
-          </g>
-          <g fill="#c7a64a" stroke="none" font-family="Georgia" font-size="18" text-anchor="middle">
-            <text x="0" y="-126">N</text>
-            <text x="129" y="6">E</text>
-            <text x="0" y="137">S</text>
-            <text x="-129" y="6">W</text>
-          </g>
-        </g>
-      </svg>
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="rule"></span> A MODERN VOYAGE, DRAWN BY HAND</p>
-        <h1>Across the<br>seas &amp; <em>southern stars.</em></h1>
-        <p class="hero-description">From the busy lanes of Saigon to the island shores of Batam—one curious traveller's passage through Vietnam, Thailand, Malaysia and Indonesia.</p>
-        <a class="ink-button" href="#route">Trace the journey <span aria-hidden="true">↓</span></a>
-        <p class="hero-coordinates">BEGINNING IN SAIGON <span>10°49′ N&nbsp; 106°38′ E</span></p>
+    <section class="hero foxico-hero" id="home" aria-label="Explore Southeast Asia">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-topline"><span>✦ &nbsp; ASKAMAR THE EXPLORER</span><span>REAL ROUTES · REAL STORIES · SOUTHEAST ASIA</span></div>
+      <p class="hero-brand-tagline" aria-label="Explore more. Spend less. Live big."><span class="tagline-word tagline-explore">EXPLORE</span> <span class="tagline-word tagline-more">MORE.</span> <span class="tagline-word tagline-spend">SPEND</span> <span class="tagline-word tagline-less">LESS.</span> <span class="tagline-word tagline-live">LIVE</span> <span class="tagline-word tagline-big">BIG.<i aria-hidden="true">✦</i></span></p>
+      <p class="hero-brand-support">YOUTHFUL ENERGY <span>✦</span> BUDGET TRAVEL <span>✦</span> BIG ADVENTURES</p>
+      <div class="hero-side-index" aria-hidden="true"><span class="hero-side-line"></span><span class="hero-side-number">01</span><span class="hero-side-total">10</span></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="hero-live-dot"></span> THE JOURNEY STARTS HERE</p>
+          <h1 id="hero-country-title">VIETNAM<span>.</span></h1>
+          <p class="hero-description" id="hero-country-description">From the electric energy of Saigon to quiet coastal escapes — follow the real journey across Vietnam and beyond.</p>
+          <a class="ink-button" href="#route">EXPLORE THE JOURNEY <span aria-hidden="true">↗</span></a>
+          <p class="hero-coordinates"><span id="hero-country-kicker">COUNTRY 01 / 04</span><span> · </span><span id="hero-country-subtitle">SOUTHEAST ASIA, UNFILTERED</span></p>
+        </div>
+        <div class="hero-discoveries" aria-label="Choose a destination">
+          <div class="hero-discoveries-heading"><span>YOUR NEXT STOP</span><span>SWIPE / SELECT ↘</span></div>
+          <div class="hero-card-stack" aria-label="Ten destination photographs">
+            <button class="hero-destination-card is-active" type="button" data-hero-slide="0" aria-pressed="true"><img src="images/cities/ho-chi-minh-city.jpg" alt="Ho Chi Minh City, Vietnam"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>01 / VIETNAM</small><strong>Saigon after dark</strong><em>EXPLORE THE CITY ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="1" aria-pressed="false"><img src="images/cities/bangkok.jpg" alt="Bangkok, Thailand"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>02 / THAILAND</small><strong>Temples &amp; city lights</strong><em>FIND YOUR WAY ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="2" aria-pressed="false"><img src="images/cities/kuala-lumpur.jpg" alt="Kuala Lumpur, Malaysia"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>03 / MALAYSIA</small><strong>Above the skyline</strong><em>TAKE THE NEXT TURN ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="3" aria-pressed="false"><img src="images/cities/batam.jpg" alt="Batam, Indonesia"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>04 / INDONESIA</small><strong>Island state of mind</strong><em>CHASE THE HORIZON ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="4" aria-pressed="false"><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/%E1%BA%A2nh_ch%E1%BB%A5p_t%E1%BB%AB_tr%C3%AAn_cao_T%C6%B0%E1%BB%A3ng_Ch%C3%BAa_Kit%C3%B4_Vua_TPVT_05022026.jpg" alt="Real aerial photograph of Christ the King statue overlooking Vung Tau, Vietnam"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>05 / VIETNAM</small><strong>Christ the King</strong><em>ICONIC VUNG TAU ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="5" aria-pressed="false"><img src="images/cities/hat-yai.jpg" alt="Hat Yai, Thailand"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>06 / THAILAND</small><strong>Southern Thailand</strong><em>KEEP EXPLORING ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="6" aria-pressed="false"><img src="images/cities/padang-besar.jpg" alt="Padang Besar, Malaysia"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>07 / MALAYSIA</small><strong>Across the border</strong><em>TAKE THE ROAD ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="7" aria-pressed="false"><img src="images/cities/johor-bahru.jpg" alt="Johor Bahru, Malaysia"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>08 / MALAYSIA</small><strong>Southern gateway</strong><em>DISCOVER MORE ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="8" aria-pressed="false"><img src="images/cities/new-delhi.jpg" alt="New Delhi, India"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>09 / INDIA</small><strong>Where it begins</strong><em>START THE JOURNEY ↗</em></span><span class="hero-card-arrow">↗</span></button>
+            <button class="hero-destination-card" type="button" data-hero-slide="9" aria-pressed="false"><img src="https://images.pexels.com/photos/18738830/pexels-photo-18738830.jpeg?cs=srgb&dl=pexels-makeyourday-18738830.jpg&fm=jpg" alt="Vung Tau coastline and beachfront city at sunset, Vietnam"><span class="hero-card-shade"></span><span class="hero-card-copy"><small>10 / VIETNAM</small><strong>Vung Tau at golden hour</strong><em>CHASE THE COASTLINE ↗</em></span><span class="hero-card-arrow">↗</span></button>
+          </div>
+          <div class="hero-card-controls"><span class="hero-card-count"><b id="hero-active-count">01</b> <i>/ 10</i></span><div class="hero-card-arrows" aria-label="Move destination images"><button type="button" data-hero-prev aria-label="Previous destinations">←</button><button type="button" data-hero-next aria-label="Next destinations">→</button></div><span class="hero-card-hint">10 STOPS · AUTO-EXPLORING</span></div>
+        </div>
       </div>
-      <div class="ship-art">
-        <canvas class="hero-ocean" aria-hidden="true"></canvas>
-        <span class="art-caption art-caption-top">THE WANDERER<br>AN OPEN SEA · 1498 &amp; TODAY</span>
-        <svg class="caravel" viewBox="0 0 640 500" role="img" aria-labelledby="ship-title ship-description">
-          <title id="ship-title">A hand-drawn old-world sailing ship</title>
-          <desc id="ship-description">An ink and watercolor sketch of a three-masted explorer ship sailing over hand-drawn waves.</desc>
-          <defs>
-            <pattern id="paper-grain" width="9" height="9" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="3" r=".65" fill="#806b47" opacity=".22"/>
-              <circle cx="7" cy="7" r=".45" fill="#806b47" opacity=".16"/>
-            </pattern>
-          </defs>
-          <g class="sky-marks" fill="none" stroke="#8c7855" stroke-width="1.3" opacity=".64">
-            <path d="M66 103c16-8 28-8 44 0m-34 10c13-6 23-6 36 0M465 83c17-8 30-7 46 1m-36 11c13-6 24-5 36 1"/>
-            <path d="M501 161l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>
-            <path d="M122 177l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
-            <circle cx="542" cy="128" r="2"/><circle cx="91" cy="143" r="2"/><circle cx="433" cy="120" r="1.8"/>
-          </g>
-          <path class="route-loop" d="M67 352c85-53 137 44 216-5 77-48 141 17 229-23" fill="none" stroke="#b65c40" stroke-width="1.4" stroke-dasharray="4 7" opacity=".65"/>
-          <g class="ship-ink" fill="none" stroke="#31423b" stroke-linecap="round" stroke-linejoin="round">
-            <g class="sailing-ship">
-            <path d="M148 325c89 15 246 15 350-3l-43 86c-74 26-197 24-265-2z" fill="#d0b98a" stroke-width="3"/>
-            <path d="M147 326c81 18 250 19 353-4m-312 87c77 20 191 23 267 2" stroke-width="2"/>
-            <path d="M217 326V111m112 218V65m110 225V131" stroke-width="4"/>
-            <path d="M204 142l-72 137 78 7zm21 6 79-75v246l-76-5zm97-52 96 53-95 4zm10 62 91 5 2 110-91-3zm105-4 93 64-91-5zm2 73 84 7-35 77-49-2z" fill="#efe3c8" stroke-width="2.2"/>
-            <path d="M133 280l-8 25 18 19 14-31m186-11v53m-111-6-38 14m148-3 37 15m55-17 30 9" stroke-width="2"/>
-            <path d="M326 66c-4-16 5-30 20-30 12 0 18 8 19 20m-39 1c10-8 24-8 35-1m-34 7 31 1" stroke-width="2"/>
-            <path d="M201 306v19m14-18v19m17-18v19m17-18v19m17-18v19m17-18v19m17-18v19m17-18v19m17-18v19m17-18v19m17-18v19m17-18v18" stroke-width="1"/>
-            <path d="M172 343c82 16 195 17 295 0M190 356c70 14 183 15 262 2M208 371c64 12 147 13 224 3" stroke-width="1" opacity=".55"/>
-            <path d="M151 327c88 17 244 17 343-3l-38 77c-73 26-190 24-261-2z" fill="url(#paper-grain)" stroke="none" opacity=".6"/>
-            </g>
-            <g class="wave-lines">
-            <path class="wave-back" d="M133 434c38-12 60-10 91 0s56 12 91 0 56-10 91 0 56 12 91 0 55-10 83 0" stroke-width="2"/>
-            </g>
-          </g>
-        </svg>
-        <span class="art-caption art-caption-bottom">KEEP A WEATHER EYE.<br>KEEP A WONDERING HEART.</span>
-      </div>
-      <div class="hero-bottomline"><span>INDIA → VIETNAM → THAILAND → MALAYSIA → INDONESIA</span><a href="#route">THE PASSAGE BEGINS <span aria-hidden="true">↓</span></a></div>
-      <div class="hero-stamp" aria-hidden="true"><span>GO WHERE</span><strong>WONDER</strong><span>LEADS YOU</span><b>✳</b></div>
+      <div class="hero-bottomline"><span>INDIA → VIETNAM → THAILAND → MALAYSIA → INDONESIA</span><a href="#route">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
     </section>
 
     <section class="prologue reveal" id="field-notes">
       <div class="prologue-label"><span class="stamp-star">✳</span> A NOTE FROM THE NAVIGATOR</div>
       <div class="prologue-copy">
-        <p class="eyebrow">OLD COURAGE. NEW HORIZONS.</p>
-        <h2>Every great passage<br>begins with <em>a question.</em></h2>
+        <p class="eyebrow">LESS SCROLLING. MORE EXPLORING.</p>
+        <h2>Got a passport?<br><em>Let’s make memories.</em></h2>
         <p>Vasco da Gama sailed beyond familiar waters guided by courage, patience and the stars. This journey borrows that spirit—not to retrace his voyage, but to meet Southeast Asia with the same open eyes. Five countries. Trains, buses and a ferry. Plenty of room for the unexpected.</p>
       </div>
       <div class="route-summary" aria-label="Journey overview">
@@ -156,10 +125,10 @@
     <section class="route-section" id="route">
       <div class="route-heading reveal">
         <div>
-          <p class="eyebrow"><span class="tiny-star">✳</span> THE TRAVELLER'S LOG</p>
-          <h2>One passage.<br><em>Eight chapters.</em></h2>
+          <p class="eyebrow"><span class="tiny-star">✳</span> THE ADVENTURE MAP</p>
+          <h2>One epic route.<br><em>Eight iconic stops.</em></h2>
         </div>
-        <p class="route-intro">A route made for seeing the in-between: city mornings, long-distance miles, border crossings and an island landing. Follow the line south and east.</p>
+        <p class="route-intro">Not just pins on a map. This is the real route: buzzing cities, border crossings, long rides, local food and an island finale. Pick a stop and start exploring.</p>
       </div>
       <div class="country-ribbon reveal" aria-label="Countries on this journey">
         <button class="country-ribbon-item" type="button" data-visa-country="india" aria-haspopup="dialog" aria-controls="visa-dialog" aria-label="Show India entry requirements for an Indian passport" aria-describedby="country-coordinates-india">
@@ -637,8 +606,8 @@
         </g>
       </svg>
       <div class="closing-ship" aria-hidden="true">✳</div>
-      <p class="eyebrow">THE MAP IS ONLY THE BEGINNING</p>
-      <h2>Your turn to<br><em>find the horizon.</em></h2>
+      <p class="eyebrow">YOUR NEXT ADVENTURE IS OUT THERE</p>
+      <h2>MAKE YOUR<br><em>own way out there.</em></h2>
       <p>Take the route. Change the route. Follow the person you meet, the smell of something good, or a road that looks interesting. The best chapter is the one you haven't written yet.</p>
       <a class="ink-button" href="#home">Return to the beginning <span aria-hidden="true">↑</span></a>
       <span class="closing-coordinates">SOMEWHERE BETWEEN HERE &amp; THERE</span>
@@ -647,9 +616,17 @@
     <section class="youtube-feature reveal" id="youtube-feature" aria-labelledby="youtube-feature-title">
       <div class="youtube-feature-heading">
         <p class="eyebrow">THE @askamar CHANNEL</p>
-        <h2 id="youtube-feature-title">Explore on <em><a class="youtube-heading-channel-link" href="https://www.youtube.com/@askamar" target="_blank" rel="noopener noreferrer" aria-label="Visit the YouTube channel @askamar" title="Visit @askamar"><svg class="youtube-heading-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12s0 3.5.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12s0-3.5-.5-5.8Z"/><path fill="#fff" d="m9.6 15.6 6.3-3.6-6.3-3.6z"/></svg></a>YouTube.</em></h2>
-        <p>Choose a video to watch it on YouTube.</p>
+        <h2 id="youtube-feature-title">WATCH THE JOURNEY ON <em><a class="youtube-heading-channel-link" href="https://www.youtube.com/@askamar" target="_blank" rel="noopener noreferrer" aria-label="Visit the YouTube channel @askamar" title="Visit @askamar"><svg class="youtube-heading-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12s0 3.5.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12s0-3.5-.5-5.8Z"/><path fill="#fff" d="m9.6 15.6 6.3-3.6-6.3-3.6z"/></svg></a>YouTube.</em></h2>
+        <p>The Southeast Asia series is rolling out one country at a time. New videos will appear here as soon as they go live.</p>
       </div>
+      <div class="series-intro"><span class="series-live-dot"></span><span>THE SOUTHEAST ASIA SERIES</span><span class="series-intro-note">NEW EPISODES DROPPING DAILY</span></div>
+      <div class="country-video-grid" aria-label="Southeast Asia country video series">
+        <a class="country-video-card vietnam" href="https://www.youtube.com/@askamar" target="_blank" rel="noopener noreferrer"><img src="images/cities/ho-chi-minh-city.jpg" alt="Ho Chi Minh City, Vietnam" loading="lazy"><span class="country-video-shade"></span><span class="country-video-copy"><small>EPISODE SERIES · 01</small><strong>VIETNAM</strong><em>Saigon to the sea</em><b>VIDEOS LANDING SOON ↗</b></span></a>
+        <a class="country-video-card thailand" href="https://www.youtube.com/@askamar" target="_blank" rel="noopener noreferrer"><img src="images/cities/bangkok.jpg" alt="Bangkok, Thailand" loading="lazy"><span class="country-video-shade"></span><span class="country-video-copy"><small>EPISODE SERIES · 02</small><strong>THAILAND</strong><em>City lights &amp; long rides</em><b>VIDEOS LANDING SOON ↗</b></span></a>
+        <a class="country-video-card malaysia" href="https://www.youtube.com/@askamar" target="_blank" rel="noopener noreferrer"><img src="images/cities/kuala-lumpur.jpg" alt="Kuala Lumpur, Malaysia" loading="lazy"><span class="country-video-shade"></span><span class="country-video-copy"><small>EPISODE SERIES · 03</small><strong>MALAYSIA</strong><em>Crossing into new stories</em><b>VIDEOS LANDING SOON ↗</b></span></a>
+        <a class="country-video-card indonesia" href="https://www.youtube.com/@askamar" target="_blank" rel="noopener noreferrer"><img src="images/cities/batam.jpg" alt="Batam, Indonesia" loading="lazy"><span class="country-video-shade"></span><span class="country-video-copy"><small>EPISODE SERIES · 04</small><strong>INDONESIA</strong><em>Island life, here we come</em><b>VIDEOS LANDING SOON ↗</b></span></a>
+      </div>
+      <div class="archive-heading"><span>FROM THE CHANNEL ARCHIVE</span><span>MORE TRAVEL &amp; ADVENTURE VIDEOS</span></div>
       <div class="youtube-video-grid">
         <a class="youtube-video-card" href="https://www.youtube.com/watch?v=Y1UVezy5pl4" target="_blank" rel="noopener noreferrer">
           <span class="youtube-video-thumb"><img src="https://i.ytimg.com/vi/Y1UVezy5pl4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="youtube-play-mark" aria-hidden="true">▶</span></span>
