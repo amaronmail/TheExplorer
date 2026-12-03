@@ -25,19 +25,7 @@
   let active = 0;
   let timer = null;
   let touchStart = null;
-  function sizeCards() {
-    const gap = parseFloat(getComputedStyle(stack).gap) || 0;
-    const width = stack.clientWidth;
-    const available = width - gap * 2;
-    const activeWidth = available * 0.52;
-    const sideWidth = available * 0.24;
-    const edge = (width - activeWidth) / 2;
-    stack.style.paddingInline = `${edge}px`;
-    cards.forEach((card, index) => {
-      card.style.flexBasis = `${index === active ? activeWidth : sideWidth}px`;
-    });
-  }
-  function show(index, scrollCard = true) {
+  function show(index) {
     active = (index + slides.length) % slides.length;
     const slide = slides[active];
     title.innerHTML = `${slide.country}<span>.</span>`;
@@ -50,20 +38,13 @@
       const selected = cardIndex === active;
       const previous = cardIndex === (active - 1 + slides.length) % slides.length;
       const nextCard = cardIndex === (active + 1) % slides.length;
+      card.classList.toggle('is-offstage', !selected && !previous && !nextCard);
       card.classList.toggle('is-active', selected);
       card.classList.toggle('is-neighbor-left', previous);
       card.classList.toggle('is-neighbor-right', nextCard);
       card.setAttribute('aria-pressed', String(selected));
     });
-    sizeCards();
     hero.querySelector('.hero-side-number').textContent = String(active + 1).padStart(2, '0');
-    if (scrollCard) {
-      const target = cards[active];
-      if (target) {
-        const left = target.offsetLeft + target.offsetWidth / 2 - stack.clientWidth / 2;
-        stack.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
-      }
-    }
   }
   function pause() { if (timer) clearInterval(timer); timer = null; }
   function start() {
@@ -72,12 +53,12 @@
     timer = setInterval(() => advance(1, true), 3200);
   }
   function advance(direction, fromAuto = false) {
-    show(active + direction, true);
+    show(active + direction);
     if (!fromAuto) { pause(); start(); }
   }
   cards.forEach((card) => card.addEventListener('click', () => {
     const index = Number(card.dataset.heroSlide);
-    show(index, true);
+    show(index);
     pause(); start();
   }));
   prev?.addEventListener('click', () => advance(-1));
@@ -89,14 +70,6 @@
     if (Math.abs(delta) > 45) advance(delta < 0 ? 1 : -1);
     touchStart = null; start();
   }, { passive:true });
-  let resizeFrame = null;
-  window.addEventListener('resize', () => {
-    if (resizeFrame) cancelAnimationFrame(resizeFrame);
-    resizeFrame = requestAnimationFrame(() => {
-      sizeCards();
-      show(active, true);
-    });
-  });
-  show(0, true);
+  show(0);
   start();
 })();

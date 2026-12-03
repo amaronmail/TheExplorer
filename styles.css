@@ -1143,17 +1143,18 @@ input,textarea,select { color: var(--ink); }
 }
 
 /* Ten-image cinematic destination carousel */
-.hero-card-stack { display:flex; flex-wrap:nowrap; gap:14px; overflow:hidden; padding:0 2px 16px; scroll-snap-type:x mandatory; scroll-behavior:smooth; }
-.hero-destination-card { flex:0 0 24%; min-width:0; height:clamp(195px,28vw,285px); transform:none; opacity:.72; z-index:1; transition:flex-basis .4s,height .4s,opacity .4s,border-color .35s,box-shadow .35s; }
-.hero-destination-card.is-neighbor-left,.hero-destination-card.is-neighbor-right { opacity:.84; z-index:2; }
-.hero-destination-card.is-active { height:clamp(245px,34vw,345px); opacity:1; z-index:3; }
+.hero-card-stack { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr); align-items:center; gap:14px; overflow:hidden; padding:0 2px 16px; }
+.hero-destination-card { display:none; position:relative; grid-row:1; width:100%; min-width:0; height:clamp(195px,29vw,285px); transform:none; opacity:.78; z-index:1; transition:height .35s,opacity .35s,border-color .35s,box-shadow .35s; }
+.hero-destination-card.is-neighbor-left { display:flex; grid-column:1; opacity:.84; z-index:2; }
+.hero-destination-card.is-active { display:flex; grid-column:2; height:clamp(245px,34vw,345px); opacity:1; z-index:3; }
+.hero-destination-card.is-neighbor-right { display:flex; grid-column:3; opacity:.84; z-index:2; }
 .hero-card-controls { justify-content:space-between; gap:14px; }
 .hero-card-arrows { display:flex; gap:9px; margin-left:auto; }
 .hero-card-arrows button { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.48); border-radius:50%; background:rgba(255,255,255,.13); color:#fff; font-size:21px; line-height:1; cursor:pointer; transition:background .2s,transform .2s,border-color .2s; }
 .hero-card-arrows button:hover { background:#2473b9; border-color:#2473b9; transform:translateY(-2px); }
 .hero-card-hint { margin-left:0; }
 @media (max-width:760px) {
- .hero-card-stack { gap:11px; margin-right:-20px; padding-right:20px; }
+ .hero-card-stack { gap:11px; margin-right:-20px; padding:0 20px 16px 0; }
  .hero-destination-card { height:190px; }
  .hero-destination-card.is-active { height:245px; }
  .hero-card-arrows button { width:34px; height:34px; }
