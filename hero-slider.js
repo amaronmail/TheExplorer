@@ -25,6 +25,18 @@
   let active = 0;
   let timer = null;
   let touchStart = null;
+  function sizeCards() {
+    const gap = parseFloat(getComputedStyle(stack).gap) || 0;
+    const width = stack.clientWidth;
+    const available = width - gap * 2;
+    const activeWidth = available * 0.52;
+    const sideWidth = available * 0.24;
+    const edge = (width - activeWidth) / 2;
+    stack.style.paddingInline = `${edge}px`;
+    cards.forEach((card, index) => {
+      card.style.flexBasis = `${index === active ? activeWidth : sideWidth}px`;
+    });
+  }
   function show(index, scrollCard = true) {
     active = (index + slides.length) % slides.length;
     const slide = slides[active];
@@ -43,11 +55,12 @@
       card.classList.toggle('is-neighbor-right', nextCard);
       card.setAttribute('aria-pressed', String(selected));
     });
+    sizeCards();
     hero.querySelector('.hero-side-number').textContent = String(active + 1).padStart(2, '0');
     if (scrollCard) {
       const target = cards[active];
       if (target) {
-        const left = target.offsetLeft - (stack.clientWidth - target.offsetWidth) / 2;
+        const left = target.offsetLeft + target.offsetWidth / 2 - stack.clientWidth / 2;
         stack.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
       }
     }
@@ -76,6 +89,14 @@
     if (Math.abs(delta) > 45) advance(delta < 0 ? 1 : -1);
     touchStart = null; start();
   }, { passive:true });
+  let resizeFrame = null;
+  window.addEventListener('resize', () => {
+    if (resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      sizeCards();
+      show(active, true);
+    });
+  });
   show(0, true);
   start();
 })();

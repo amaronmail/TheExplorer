@@ -1143,38 +1143,19 @@ input,textarea,select { color: var(--ink); }
 }
 
 /* Ten-image cinematic destination carousel */
-.hero-card-stack { display:flex; flex-wrap:nowrap; gap:14px; overflow:hidden; padding:0 16.6667% 16px; scroll-snap-type:x mandatory; scroll-behavior:smooth; }
-.hero-destination-card { flex:0 0 calc((100% - 28px) / 3); min-width:0; height:clamp(245px,34vw,345px); transform:scale(.82); opacity:.72; z-index:1; }
-.hero-destination-card.is-neighbor-left,.hero-destination-card.is-neighbor-right { transform:scale(.88); opacity:.82; z-index:2; }
-.hero-destination-card.is-active { transform:scale(1); opacity:1; z-index:3; }
+.hero-card-stack { display:flex; flex-wrap:nowrap; gap:14px; overflow:hidden; padding:0 2px 16px; scroll-snap-type:x mandatory; scroll-behavior:smooth; }
+.hero-destination-card { flex:0 0 24%; min-width:0; height:clamp(195px,28vw,285px); transform:none; opacity:.72; z-index:1; transition:flex-basis .4s,height .4s,opacity .4s,border-color .35s,box-shadow .35s; }
+.hero-destination-card.is-neighbor-left,.hero-destination-card.is-neighbor-right { opacity:.84; z-index:2; }
+.hero-destination-card.is-active { height:clamp(245px,34vw,345px); opacity:1; z-index:3; }
 .hero-card-controls { justify-content:space-between; gap:14px; }
 .hero-card-arrows { display:flex; gap:9px; margin-left:auto; }
 .hero-card-arrows button { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.48); border-radius:50%; background:rgba(255,255,255,.13); color:#fff; font-size:21px; line-height:1; cursor:pointer; transition:background .2s,transform .2s,border-color .2s; }
 .hero-card-arrows button:hover { background:#2473b9; border-color:#2473b9; transform:translateY(-2px); }
 .hero-card-hint { margin-left:0; }
-@media (max-width:1100px) { .hero-destination-card { flex-basis:calc((100% - 22px) / 3); } }
 @media (max-width:760px) {
  .hero-card-stack { gap:11px; margin-right:-20px; padding-right:20px; }
- .hero-destination-card { flex:0 0 calc((100% - 22px) / 2.35); height:245px; transform:scale(.78); }
- .hero-destination-card.is-neighbor-left,.hero-destination-card.is-neighbor-right { transform:scale(.86); }
- .hero-destination-card.is-active { transform:scale(1); }
- .hero-card-arrows button { width:34px; height:34px; }
- .hero-card-hint { display:none; }
-}
-@media (prefers-reduced-motion:reduce) { .hero-card-stack { scroll-behavior:auto; } }
-
-/* Ten-image cinematic destination carousel */
-.hero-card-stack { display:flex; flex-wrap:nowrap; gap:14px; overflow:hidden; padding:0 16.6667% 16px; scroll-snap-type:x mandatory; scroll-behavior:smooth; }
-.hero-destination-card { flex:0 0 calc((100% - 28px) / 3); min-width:0; height:clamp(245px,34vw,345px); }
-.hero-card-controls { justify-content:space-between; gap:14px; }
-.hero-card-arrows { display:flex; gap:9px; margin-left:auto; }
-.hero-card-arrows button { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.48); border-radius:50%; background:rgba(255,255,255,.13); color:#fff; font-size:21px; line-height:1; cursor:pointer; transition:background .2s,transform .2s,border-color .2s; }
-.hero-card-arrows button:hover { background:#2473b9; border-color:#2473b9; transform:translateY(-2px); }
-.hero-card-hint { margin-left:0; }
-@media (max-width:1100px) { .hero-destination-card { flex-basis:calc((100% - 22px) / 3); } }
-@media (max-width:760px) {
- .hero-card-stack { gap:11px; margin-right:-20px; padding-right:20px; }
- .hero-destination-card { flex:0 0 calc((100% - 22px) / 2.35); height:245px; }
+ .hero-destination-card { height:190px; }
+ .hero-destination-card.is-active { height:245px; }
  .hero-card-arrows button { width:34px; height:34px; }
  .hero-card-hint { display:none; }
 }
