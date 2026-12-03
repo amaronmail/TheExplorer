@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=69">
+  <link rel="stylesheet" href="styles.css?v=85">
   <script src="assets/vendor/three.min.js" defer></script>
   <script src="ocean-3d.js?v=4" defer></script>
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-  <script src="script.js?v=32" defer></script>
+  <script src="script.js?v=38" defer></script>
 </head>
 <body>
   <div class="voyage-progress" aria-hidden="true"><span id="voyage-progress-line"></span></div>
@@ -575,7 +575,7 @@
       </div>
       <div class="map-dialog-content" id="map-dialog-content"></div>
       </dialog>
-      <dialog class="visa-dialog" id="visa-dialog" aria-labelledby="visa-dialog-title" aria-describedby="visa-dialog-summary">
+      <dialog class="visa-dialog" id="visa-dialog" aria-labelledby="visa-dialog-title" aria-describedby="visa-dialog-summary visa-dialog-currency-rate">
         <div class="visa-dialog-toolbar">
           <p class="eyebrow">ENTRY NOTES <span aria-hidden="true">·</span> INDIAN PASSPORT <span aria-hidden="true">·</span> CHECKED 30 NOV 2026</p>
           <button class="map-dialog-close" id="visa-dialog-close" type="button" aria-label="Close visa and immigration notes">×</button>
@@ -584,6 +584,7 @@
           <p class="visa-dialog-status" id="visa-dialog-status"></p>
           <h2 class="visa-dialog-title"><span class="visa-dialog-title-flag" id="visa-dialog-flag" aria-hidden="true"></span><span id="visa-dialog-title"></span><span class="visa-dialog-stamp" aria-hidden="true"><span class="visa-dialog-stamp-code" id="visa-dialog-stamp-code"></span><strong>VISA INFO</strong><small>NOT OFFICIAL</small></span></h2>
           <p class="visa-dialog-summary" id="visa-dialog-summary"></p>
+          <p class="visa-dialog-currency-rate" id="visa-dialog-currency-rate" role="status" aria-live="polite" hidden></p>
           <ol class="visa-dialog-requirements" id="visa-dialog-requirements"></ol>
           <section class="visa-dialog-sources" aria-labelledby="visa-dialog-sources-title">
             <h3 id="visa-dialog-sources-title">Official government links</h3>
@@ -600,6 +601,20 @@
         <p class="eyebrow">BEFORE YOU LEAVE THE HARBOUR</p>
         <h2>Good notes make<br><em>brave journeys.</em></h2>
       </div>
+      <figure class="currency-art">
+          <ul class="currency-symbol-grid" aria-label="Currency symbols, countries, and exchange rates">
+            <li class="currency-usd"><span class="currency-sign" aria-hidden="true">$</span><a class="currency-note-source" href="https://commons.wikimedia.org/wiki/File:Obverse_of_the_series_2021_%241_Federal_Reserve_Note.jpg" target="_blank" rel="noopener noreferrer" aria-label="Public-domain front of a 2021 U.S. one-dollar Federal Reserve Note on Wikimedia Commons"><img class="currency-note-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Obverse_of_the_series_2021_%241_Federal_Reserve_Note.jpg/330px-Obverse_of_the_series_2021_%241_Federal_Reserve_Note.jpg" alt="Front of a 2021-series U.S. one-dollar Federal Reserve Note" loading="lazy" referrerpolicy="no-referrer"></a><span class="currency-country">USA</span></li>
+            <li class="currency-eur"><span class="currency-sign" aria-hidden="true">€</span><a class="currency-note-source" href="https://www.ecb.europa.eu/euro/banknotes/images/html/index.en.html" target="_blank" rel="noopener noreferrer" aria-label="European Central Bank euro banknote specimen and reproduction rules"><img class="currency-note-image" src="images/currency/eur-5-specimen.jpg" alt="ECB specimen 5 euro banknote, front"></a><span class="currency-country">Eurozone</span></li>
+            <li class="currency-jpy"><span class="currency-sign" aria-hidden="true">¥</span><a class="currency-note-source" href="https://commons.wikimedia.org/wiki/File:1000_yen_banknote_2004.jpg" target="_blank" rel="noopener noreferrer" aria-label="Public-domain 2004-series 1,000 yen banknote image on Wikimedia Commons"><img class="currency-note-image" src="images/currency/jpy-1000-2004.jpg" alt="Front of a 2004-series 1,000 yen banknote"></a><span class="currency-country">Japan</span></li>
+            <li class="currency-gbp"><span class="currency-sign" aria-hidden="true">£</span><a class="currency-note-source" href="https://tjsmilitaria.co.uk/products/bank-of-england-20-pound-note-series-f-prefix-ab" target="_blank" rel="noopener noreferrer" aria-label="Bank of England Series F 20 pound note details from Tommies Militaria"><img class="currency-note-image" src="images/currency/gbp-20-series-f.jpg" alt="Front of a Bank of England Series F 20 pound note"></a><span class="currency-country">UK</span></li>
+            <li class="currency-cny"><span class="currency-sign" aria-hidden="true">¥</span><a class="currency-note-source" href="https://en.numista.com/205868" target="_blank" rel="noopener noreferrer" aria-label="100 Yuan enhanced-security banknote entry on Numista"><img class="currency-note-image" src="https://en.numista.com/catalogue/photos/chine/63bda6941b8729.39160559-360.jpg" alt="Front of the enhanced-security 100 yuan banknote from the People's Republic of China" loading="lazy" referrerpolicy="no-referrer"></a><span class="currency-country">China</span></li>
+            <li class="currency-chf"><span class="currency-sign" aria-hidden="true">Fr</span><a class="currency-note-source" href="https://commons.wikimedia.org/wiki/File:CHF10_6_front_horizontal.png" target="_blank" rel="noopener noreferrer" aria-label="Horizontal Swiss 10-franc banknote from the sixth series on Wikimedia Commons"><img class="currency-note-image" src="images/currency/chf-10-series6.png" alt="Front of a Swiss 10-franc banknote from the sixth series"></a><span class="currency-country">Switzerland</span></li>
+            <li class="currency-cad"><span class="currency-sign" aria-hidden="true">$</span><a class="currency-note-source" href="https://commons.wikimedia.org/wiki/File:Obverse_of_%245_banknote,_Canada_1935_Series,_English_version.jpg" target="_blank" rel="noopener noreferrer" aria-label="Public-domain 1935-series 5 dollar Canadian banknote image on Wikimedia Commons"><img class="currency-note-image" src="images/currency/cad-5-1935.jpg" alt="Front of a 1935-series 5 dollar Canadian banknote"></a><span class="currency-country">Canada</span></li>
+            <li class="currency-sgd"><span class="currency-sign" aria-hidden="true">$</span><a class="currency-note-source" href="https://banknotenews.com/?p=35445" target="_blank" rel="noopener noreferrer" aria-label="Singapore 10-dollar banknote issue details on BanknoteNews"><img class="currency-note-image" src="images/currency/sgd-10-2008.jpg" alt="Front of a 2008 Singapore 10-dollar banknote"></a><span class="currency-country">Singapore</span></li>
+          </ul>
+          <p class="currency-rate-status" id="currency-rate-status" role="status" aria-live="polite">Loading daily reference rates…</p>
+          <figcaption class="currency-art-note">ECB specimen; U.S. (2021), UK Series F £20, Chinese 100 yuan, Swiss 10-franc (sixth series), Japanese (2004), Canadian (1935), and Singapore 10-dollar (2008) notes.</figcaption>
+      </figure>
       <div class="guide-list">
         <article><span>01</span><div><h3>Check the border rules</h3><p>Visa, entry and transit requirements depend on your passport and can change. Check official government and immigration sources for every country before booking.</p></div></article>
         <article><span>02</span><div><h3>Book the long legs first</h3><p>Confirm the Bangkok–Hat Yai coach, Padang Besar–Kuala Lumpur ETS seat and Johor Bahru–Batam ferry. Timetables and ferry terminals can change by date.</p></div></article>

@@ -10,6 +10,14 @@
   --serif: "IM Fell English", Georgia, serif;
   --display: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
+  --currency-usd: #3b7955;
+  --currency-eur: #356ca5;
+  --currency-jpy: #b64d44;
+  --currency-gbp: #49638d;
+  --currency-cny: #c13d37;
+  --currency-chf: #bd443b;
+  --currency-cad: #c63f39;
+  --currency-sgd: #b64245;
 }
 
 :root[data-palette="night"] {
@@ -21,6 +29,14 @@
   --rust: #e99470;
   --nav-gold: #e5bf53;
   --line: rgba(243, 237, 221, .2);
+  --currency-usd: #84c99e;
+  --currency-eur: #8cbaf2;
+  --currency-jpy: #ed9b8e;
+  --currency-gbp: #9fb6ea;
+  --currency-cny: #ff9384;
+  --currency-chf: #ff8e83;
+  --currency-cad: #f3988d;
+  --currency-sgd: #f09699;
 }
 
 * { box-sizing: border-box; }
@@ -260,6 +276,7 @@ body.motion-ready .stop { transition-delay: calc(var(--stop-index, 0) * 35ms); }
 .visa-dialog-stamp[data-shape="round"] strong { font-size: 8.4px; }
 .visa-dialog-stamp small { font-size: 5.25px; letter-spacing: .12em; }
 .visa-dialog-summary { margin: 0; color: var(--ink-soft); font: italic 15.75px/1.7 var(--serif); }
+.visa-dialog-currency-rate { margin: 16px 0 0; padding: 11px 14px; border-left: 2px solid var(--rust); color: var(--ink); background: var(--paper-deep); font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.6; white-space: pre-line; }
 .visa-dialog-requirements { display: grid; gap: 12px; margin: 24px 0; padding-left: 25px; color: var(--ink); font-size: 10.5px; line-height: 1.8; }
 .visa-dialog-requirements li { padding-left: 4px; }
 .visa-dialog-requirements li::marker { color: var(--rust); font: italic 15.75px var(--serif); }
@@ -337,14 +354,36 @@ body.motion-ready .stop { transition-delay: calc(var(--stop-index, 0) * 35ms); }
 .youtube-video-action { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; color: var(--rust); font-size: 8.4px; letter-spacing: .08em; }
 .youtube-video-action span { font-size: 13.65px; }
 
-.field-guide { display: grid; grid-template-columns: .85fr 1.6fr; gap: 8%; padding: 92px 12%; }
+.field-guide { display: grid; grid-template-columns: .85fr 1.6fr; grid-template-areas: "heading ." "currency tips" ". disclaimer"; column-gap: 8%; row-gap: 20px; padding: 92px 12%; }
+.guide-heading { grid-area: heading; }
 .guide-heading h2 { margin-top: 19px; }
+.currency-art { grid-area: currency; max-width: 500px; margin: 0; }
+.currency-symbol-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; margin: 0; padding: 0; list-style: none; }
+.currency-symbol-grid li { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.currency-sign { font: 500 38px/1.05 var(--display); }
+.currency-country { color: var(--ink-soft); font-size: 10px; font-weight: 600; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase; }
+.currency-rate { color: var(--ink); font-size: 10px; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.currency-rate-status { margin: 8px 0 0; color: var(--ink-soft); font-size: 7px; line-height: 1.6; }
+.currency-rate-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.currency-art-note { margin-top: 12px; color: var(--ink-soft); font-size: 7px; letter-spacing: .03em; line-height: 1.6; }
+.currency-usd .currency-sign { color: var(--currency-usd); }
+.currency-eur .currency-sign { color: var(--currency-eur); }
+.currency-jpy .currency-sign { color: var(--currency-jpy); }
+.currency-gbp .currency-sign { color: var(--currency-gbp); }
+.currency-cny .currency-sign { color: var(--currency-cny); }
+.currency-chf .currency-sign { color: var(--currency-chf); }
+.currency-cad .currency-sign { color: var(--currency-cad); }
+.currency-sgd .currency-sign { color: var(--currency-sgd); }
+.currency-note-source { display: block; width: min(120px, 100%); margin: 5px 0 2px; line-height: 0; }
+.currency-note-source:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+.currency-note-image { display: block; width: 100%; height: auto; }
+.guide-list { grid-area: tips; }
 .guide-list article { display: grid; grid-template-columns: 35px 1fr; gap: 13px; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .guide-list article:first-child { padding-top: 0; }
 .guide-list article > span { color: var(--rust); font: italic 17.85px var(--serif); }
 .guide-list h3 { margin: 0 0 6px; font: 500 18.9px var(--serif); }
 .guide-list p { max-width: 550px; margin: 0; color: var(--ink-soft); font-size: 9.45px; line-height: 1.8; }
-.guide-disclaimer { grid-column: 2; margin: 0; color: #7d786b; font-size: 7.35px; letter-spacing: .09em; line-height: 1.8; }
+.guide-disclaimer { grid-area: disclaimer; margin: 0; color: #7d786b; font-size: 7.35px; letter-spacing: .09em; line-height: 1.8; }
 
 .closing { position: relative; min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 62px 24px; text-align: center; color: var(--paper); background: var(--ink); }
 .closing-horizon { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -665,8 +704,7 @@ body { font-size: 16.8px; }
   .route-end-note { margin-left: 48px; font-size: 11.55px; }
   .youtube-feature { padding: 64px 8%; }
   .youtube-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .field-guide { grid-template-columns: 1fr; gap: 26px; padding: 68px 8%; }
-  .guide-disclaimer { grid-column: 1; }
+  .field-guide { grid-template-columns: 1fr; grid-template-areas: "heading" "currency" "tips" "disclaimer"; gap: 26px; padding: 68px 8%; }
   .closing { min-height: 400px; }
   .guru-banner { grid-template-columns: auto 1fr; gap: 15px; padding: 20px 7%; }
   .guru-note { grid-column: 2; }

@@ -31,6 +31,101 @@ function updateCountryLocalTimes() {
 }
 updateCountryLocalTimes();
 window.setInterval(updateCountryLocalTimes, 60_000);
+const currencyRateStatus = document.querySelector("#currency-rate-status");
+let latestCurrencyRates = null;
+let currencyRateDate = null;
+let activeVisaCurrencyCode = null;
+const currencyCodeByCard = {
+  "currency-usd": "USD",
+  "currency-eur": "EUR",
+  "currency-jpy": "JPY",
+  "currency-gbp": "GBP",
+  "currency-cny": "CNY",
+  "currency-chf": "CHF",
+  "currency-cad": "CAD",
+  "currency-sgd": "SGD"
+};
+const visaCurrencyCodes = ["INR", "VND", "THB", "MYR", "IDR"];
+const currencyNameByCode = {
+  INR: "Indian Rupee",
+  VND: "Vietnamese Dong",
+  THB: "Thai Baht",
+  MYR: "Malaysian Ringgit",
+  IDR: "Indonesian Rupiah"
+};
+const currencyRateElements = [...document.querySelectorAll(".currency-symbol-grid li")].map((card) => {
+  const country = card.querySelector(".currency-country");
+  const currencyClass = [...card.classList].find((className) => className in currencyCodeByCard);
+  const code = currencyCodeByCard[currencyClass];
+  if (!country || !code) throw new Error("Currency card is missing its country or currency code.");
+  const rateElement = document.createElement("span");
+  rateElement.className = "currency-rate";
+  rateElement.dataset.currencyRate = code;
+  rateElement.textContent = "Loading rate…";
+  country.insertAdjacentElement("afterend", rateElement);
+  return rateElement;
+});
+const currencyRateFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 });
+async function updateCurrencyRates() {
+  currencyRateStatus.textContent = "Loading daily reference rates…";
+  try {
+    const response = await fetch(
+      "https://open.er-api.com/v6/latest/USD",
+      { cache: "no-store" }
+    );
+    if (!response.ok) throw new Error(`Exchange-rate service returned ${response.status}.`);
+    const data = await response.json();
+    if (data.result !== "success" || data.base_code !== "USD" || !data.rates ||
+        !Number.isFinite(data.time_last_update_unix)) {
+      throw new Error("Exchange-rate service returned an unexpected response.");
+    }
+    const requiredCurrencyCodes = new Set([
+      ...currencyRateElements.map((element) => element.dataset.currencyRate),
+      ...visaCurrencyCodes
+    ]);
+    requiredCurrencyCodes.forEach((code) => {
+      if (!Number.isFinite(data.rates[code]) || data.rates[code] <= 0) {
+        throw new Error(`Exchange-rate service did not return a valid ${code} rate.`);
+      }
+    });
+
+    currencyRateElements.forEach((element) => {
+      const code = element.dataset.currencyRate;
+      const rate = code === "USD" ? 1 : data.rates[code];
+      if (!Number.isFinite(rate) || rate <= 0) {
+        throw new Error(`Exchange-rate service did not return a valid ${code} rate.`);
+      }
+      element.textContent = `1 USD = ${currencyRateFormatter.format(rate)} ${code}`;
+    });
+
+    currencyRateDate = new Intl.DateTimeFormat(undefined, {
+      dateStyle: "medium",
+      timeZone: "UTC"
+    }).format(new Date(data.time_last_update_unix * 1000));
+    latestCurrencyRates = data.rates;
+    const sourceLink = document.createElement("a");
+    sourceLink.href = "https://www.exchangerate-api.com/";
+    sourceLink.target = "_blank";
+    sourceLink.rel = "noopener noreferrer";
+    sourceLink.textContent = "ExchangeRate-API";
+    currencyRateStatus.replaceChildren(
+      document.createTextNode(`Indicative exchange rates · updated daily · as of ${currencyRateDate} · `),
+      sourceLink
+    );
+    if (activeVisaCurrencyCode) renderVisaCurrencyRate(activeVisaCurrencyCode);
+  } catch (error) {
+    console.error("Could not load currency exchange rates.", error);
+    latestCurrencyRates = null;
+    currencyRateDate = null;
+    currencyRateElements.forEach((element) => {
+      element.textContent = `Rate unavailable (${element.dataset.currencyRate})`;
+    });
+    currencyRateStatus.textContent = "Exchange rates are unavailable right now; the page will retry automatically.";
+    if (activeVisaCurrencyCode) renderVisaCurrencyRate(activeVisaCurrencyCode);
+  }
+}
+updateCurrencyRates();
+window.setInterval(updateCurrencyRates, 60 * 60 * 1000);
 const guruToggle = document.querySelector(".guru-toggle");
 const guruSeal = document.querySelector(".guru-seal");
 const guruStory = document.querySelector("#guru-story");
@@ -79,11 +174,13 @@ const visaDialogTitle = document.querySelector("#visa-dialog-title");
 const visaDialogStamp = document.querySelector(".visa-dialog-stamp");
 const visaDialogStampCode = document.querySelector("#visa-dialog-stamp-code");
 const visaDialogSummary = document.querySelector("#visa-dialog-summary");
+const visaDialogCurrencyRate = document.querySelector("#visa-dialog-currency-rate");
 const visaDialogRequirements = document.querySelector("#visa-dialog-requirements");
 const visaDialogSources = document.querySelector("#visa-dialog-sources");
 const visaCountryInfo = {
   india: {
     name: "India",
+    currencyCode: "INR",
     stampCode: "IN",
     stampShape: "round",
     status: "HOME COUNTRY · NO VISA REQUIRED",
@@ -99,6 +196,7 @@ const visaCountryInfo = {
   },
   vietnam: {
     name: "Vietnam",
+    currencyCode: "VND",
     stampCode: "VN",
     stampShape: "rect",
     status: "E-VISA REQUIRED BEFORE TRAVEL",
@@ -114,6 +212,7 @@ const visaCountryInfo = {
   },
   thailand: {
     name: "Thailand",
+    currencyCode: "THB",
     stampCode: "TH",
     stampShape: "round",
     status: "30-DAY TOURISM EXEMPTION · EFFECTIVE 15 SEP 2026",
@@ -131,6 +230,7 @@ const visaCountryInfo = {
   },
   malaysia: {
     name: "Malaysia",
+    currencyCode: "MYR",
     stampCode: "MY",
     stampShape: "rect",
     status: "INDIAN VISA EXEMPTION LISTED THROUGH 31 DEC 2026",
@@ -148,6 +248,7 @@ const visaCountryInfo = {
   },
   indonesia: {
     name: "Indonesia",
+    currencyCode: "IDR",
     stampCode: "ID",
     stampShape: "round",
     status: "CONFIRM TOURIST VISA ELIGIBILITY BEFORE TRAVEL",
@@ -308,6 +409,8 @@ document.addEventListener("keydown", (event) => {
 });
 
 function openVisaDialog(country, button) {
+  activeVisaCurrencyCode = country.currencyCode || null;
+  renderVisaCurrencyRate(activeVisaCurrencyCode);
   visaDialogStatus.textContent = country.status;
   visaDialogTitle.textContent = country.name;
   visaDialogStamp.dataset.shape = country.stampShape;
@@ -343,6 +446,28 @@ function openVisaDialog(country, button) {
   visaDialogClose.focus();
 }
 
+function renderVisaCurrencyRate(currencyCode) {
+  visaDialogCurrencyRate.hidden = !currencyCode;
+  if (!currencyCode) {
+    visaDialogCurrencyRate.textContent = "";
+    return;
+  }
+  if (!latestCurrencyRates) {
+    visaDialogCurrencyRate.textContent = `Loading ${currencyCode} exchange rate…`;
+    return;
+  }
+  const usdRate = latestCurrencyRates[currencyCode];
+  const inrRate = currencyCode === "INR" ? 1 : usdRate / latestCurrencyRates.INR;
+  if (!Number.isFinite(usdRate) || usdRate <= 0 || !Number.isFinite(inrRate) || inrRate <= 0) {
+    visaDialogCurrencyRate.textContent = `Exchange rate unavailable (${currencyCode})`;
+    return;
+  }
+  visaDialogCurrencyRate.textContent =
+    `1 USD = ${currencyRateFormatter.format(usdRate)} ${currencyCode}\n` +
+    `1 INR = ${currencyRateFormatter.format(inrRate)} ${currencyCode} · indicative daily rate · as of ${currencyRateDate}\n` +
+    `(${currencyCode} = ${currencyNameByCode[currencyCode]})`;
+}
+
 visaCountryButtons.forEach((button) => {
   const country = visaCountryInfo[button.dataset.visaCountry];
   if (!country) {
@@ -353,6 +478,9 @@ visaCountryButtons.forEach((button) => {
 });
 
 visaDialogClose.addEventListener("click", () => visaDialog.close());
+visaDialog.addEventListener("close", () => {
+  activeVisaCurrencyCode = null;
+});
 visaDialog.addEventListener("click", (event) => {
   if (event.target === visaDialog) visaDialog.close();
 });
