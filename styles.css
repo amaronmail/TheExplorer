@@ -647,6 +647,7 @@ body { font-size: 16.8px; }
   .primary-nav.is-open { display: flex; }
   .primary-nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .primary-nav .nav-link { margin-top: 12px; padding: 12px; border: 1px solid var(--ink); text-align: center; }
+  .primary-nav .nav-link[href="#route"] { text-align: left; }
   .hero { display: flex; min-height: 0; flex-direction: column; padding: 20px 6% 25px; }
   .hero-topline { font-size: 7.35px; }
   .hero-topline span:last-child { text-align: right; }
@@ -1109,7 +1110,7 @@ input,textarea,select { color: var(--ink); }
  .site-header { min-height:68px; padding-inline:18px; }
  .brand-logo { width:39px; height:39px; }
  .brand-name { font-size:13px; }
- .site-search-toggle { display:none; }
+ .site-search-toggle { display:grid; }
  .foxico-hero { min-height:900px; min-height:max(900px,100svh); padding:92px 20px 22px; }
  .foxico-hero .hero-topline { font-size:7px; letter-spacing:.11em; }
  .foxico-hero .hero-topline span:last-child { display:none; }
