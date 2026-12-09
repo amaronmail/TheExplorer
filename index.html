@@ -17,8 +17,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css?v=126">
-  <script src="assets/vendor/three.min.js" defer></script>
-  <script src="ocean-3d.js?v=4" defer></script>
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="script.js?v=39" defer></script>
   <script src="hero-slider.js?v=5" defer></script>
@@ -684,6 +682,22 @@
         <p class="eyebrow">BEFORE YOU LEAVE THE HARBOUR</p>
         <h2>Good notes make<br><em>brave journeys.</em></h2>
       </div>
+      <svg class="guide-compass" viewBox="-140 -140 280 280" aria-hidden="true" focusable="false">
+        <g class="guide-compass-rose">
+          <g fill="none" stroke="#c7a64a" stroke-width="1.15">
+            <circle r="112"/><circle r="94"/>
+            <path d="M0-112V112M-112 0H112M-79-79l158 158M79-79l-158 158"/>
+            <path d="M0-104 20-24 0 18-20-24ZM0 104l-20-80L0-18l20 80ZM104 0l-80 20L-18 0l80-20ZM-104 0l80-20L18 0l-80 20Z"/>
+            <path d="M0-70 10-24 0-10-10-24ZM0 70l-10-46L0 10l10 46ZM70 0l-46 10L10 0l46-10ZM-70 0l46-10L-10 0l-46 10Z" fill="#c7a64a" stroke="none"/>
+          </g>
+          <g fill="#c7a64a" stroke="none" font-family="Georgia" font-size="18" text-anchor="middle">
+            <text x="0" y="-126">N</text>
+            <text x="129" y="6">E</text>
+            <text x="0" y="137">S</text>
+            <text x="-129" y="6">W</text>
+          </g>
+        </g>
+      </svg>
       <figure class="currency-art">
           <ul class="currency-symbol-grid" aria-label="Currency symbols, countries, and exchange rates">
             <li class="currency-usd"><span class="currency-sign" aria-hidden="true">$</span><img class="currency-note-image" src="images/currency/usd_Note.jpg" alt="Front of a U.S. one-dollar Federal Reserve Note" loading="lazy"><span class="currency-country">USA</span></li>
