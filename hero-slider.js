@@ -6,7 +6,7 @@
     { country:'THAILAND', description:'Golden temples, buzzing streets and the thrill of discovering a new city.', image:'images/cities/bangkok.jpg', kicker:'STOP 02 / 10', subtitle:'BANGKOK · THAILAND' },
     { country:'MALAYSIA', description:'A new rhythm between bold city skylines, border towns and the open road.', image:'images/cities/kuala-lumpur.jpg', kicker:'STOP 03 / 10', subtitle:'KUALA LUMPUR · MALAYSIA' },
     { country:'INDONESIA', description:'Trade the city rush for island horizons and open water.', image:'images/cities/batam.jpg', kicker:'STOP 04 / 10', subtitle:'BATAM · INDONESIA' },
-    { country:'VIETNAM', description:'Take a coastal pause in Vung Tau, where the city gives way to sea views.', image:'images/cities/vung-tau.jpg', kicker:'STOP 05 / 10', subtitle:'VUNG TAU · VIETNAM' },
+    { country:'VIETNAM', description:'Visit Vung Tau’s Christ the King statue overlooking the coast.', image:'images/cities/vung-tau.jpg', kicker:'STOP 05 / 10', subtitle:'VUNG TAU · VIETNAM' },
     { country:'THAILAND', description:'Discover the southern gateway of Thailand and its lively street scenes.', image:'images/cities/hat-yai.jpg', kicker:'STOP 06 / 10', subtitle:'HAT YAI · THAILAND' },
     { country:'MALAYSIA', description:'Follow the cross-border route to Padang Besar and see where journeys meet.', image:'images/cities/padang-besar.jpg', kicker:'STOP 07 / 10', subtitle:'PADANG BESAR · MALAYSIA' },
     { country:'MALAYSIA', description:'Explore Johor Bahru, a lively southern city on the Malaysian route.', image:'images/cities/johor-bahru.jpg', kicker:'STOP 08 / 10', subtitle:'JOHOR BAHRU · MALAYSIA' },
