@@ -8,8 +8,9 @@ const siteSearchForm = document.querySelector(".site-search-form");
 const siteSearchInput = document.querySelector("#site-search-input");
 const siteSearchStatus = document.querySelector("#site-search-status");
 const siteSearchResults = document.querySelector("#site-search-results");
+const languageSwitch = document.querySelector("#language-switch");
+const languageTranslationStatus = document.querySelector("#language-translation-status");
 const yearElement = document.querySelector("#year");
-const themeButtons = document.querySelectorAll("[data-theme-choice]");
 const countryTimeElements = [...document.querySelectorAll("[data-country-time]")];
 const countryTimeFormatters = countryTimeElements.map((element) => {
   const timeZone = element.dataset.timeZone;
@@ -142,9 +143,7 @@ const guestbookStorageKey = "askamar.guestbook.v1";
 const guestbookMaximumNotes = 50;
 const journeyTimeline = document.querySelector(".timeline");
 const timelineProgressDot = document.querySelector(".timeline-progress-dot");
-const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const routeStops = [...document.querySelectorAll(".timeline .stop")];
 const routeSummaryCounters = [...document.querySelectorAll(".route-summary strong[data-count-to]")];
 const mapStopControls = [...document.querySelectorAll("[data-map-stop]")];
@@ -289,32 +288,8 @@ const journeyLegs = [
 const routeMarkers = [];
 const routeLegLayers = [];
 let geographicMap = null;
-let selectedTheme = "night";
 
 yearElement.textContent = new Date().getFullYear();
-applyTheme("night");
-
-function applyTheme(theme) {
-  selectedTheme = theme;
-  const palette = theme === "pc" ? (colorScheme.matches ? "night" : "bright") : theme;
-  document.documentElement.dataset.theme = theme;
-  document.documentElement.dataset.palette = palette;
-  themeColorMeta.content = palette === "night" ? "#172623" : "#f3eddd";
-
-  themeButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
-  });
-}
-
-themeButtons.forEach((button) => {
-  button.addEventListener("click", () => applyTheme(button.dataset.themeChoice));
-});
-
-colorScheme.addEventListener("change", () => {
-  if (selectedTheme === "pc") applyTheme("pc");
-});
-
-applyTheme(selectedTheme);
 
 function setActiveStop(index) {
   const stop = journeyStops[index];
@@ -785,6 +760,134 @@ siteSearchToggle.addEventListener("click", () => {
   primaryNav.classList.remove("is-open");
   siteSearchDialog.showModal();
   siteSearchInput.focus();
+});
+
+let googleTranslatePromise = null;
+let googleTranslateScript = null;
+
+function updateLanguageSwitch(language) {
+  const isHindi = language === "hi";
+  languageSwitch.setAttribute("aria-checked", String(isHindi));
+  languageSwitch.setAttribute("aria-label", `Page language: ${isHindi ? "Hindi" : "English"}`);
+  languageSwitch.title = `Switch page language to ${isHindi ? "English" : "Hindi"}`;
+  languageSwitch.querySelectorAll("[data-language-label]").forEach((label) => {
+    label.classList.toggle("is-active", label.dataset.languageLabel === language);
+  });
+  document.documentElement.lang = language;
+}
+
+function setGoogleTranslateCookie(language) {
+  const value = `/en/${language}`;
+  document.cookie = `googtrans=${value}; path=/; max-age=31536000; SameSite=Lax`;
+  if (window.location.hostname) {
+    document.cookie = `googtrans=${value}; domain=${window.location.hostname}; path=/; max-age=31536000; SameSite=Lax`;
+  }
+}
+
+function loadGoogleTranslate() {
+  if (document.querySelector(".goog-te-combo")) return Promise.resolve(document.querySelector(".goog-te-combo"));
+  if (googleTranslatePromise) return googleTranslatePromise;
+
+  googleTranslatePromise = new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (error, select) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      if (error) reject(error);
+      else resolve(select);
+    };
+    const findLanguageSelect = (attempt = 0) => {
+      const select = document.querySelector(".goog-te-combo");
+      if (select) {
+        finish(null, select);
+      } else if (attempt < 100) {
+        window.setTimeout(() => findLanguageSelect(attempt + 1), 100);
+      } else {
+        finish(new Error("Google Translate did not create its language selector."));
+      }
+    };
+    const timeout = window.setTimeout(() => {
+      finish(new Error("Google Translate did not respond in time."));
+    }, 15000);
+
+    window.googleTranslateElementInit = () => {
+      try {
+        new window.google.translate.TranslateElement(
+          { pageLanguage: "en", includedLanguages: "hi", autoDisplay: false },
+          "google_translate_element"
+        );
+        findLanguageSelect();
+      } catch (error) {
+        finish(error);
+      }
+    };
+
+    googleTranslateScript = document.createElement("script");
+    googleTranslateScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    googleTranslateScript.async = true;
+    googleTranslateScript.onerror = () => finish(new Error("Google Translate could not be loaded."));
+    document.head.append(googleTranslateScript);
+  }).catch((error) => {
+    googleTranslatePromise = null;
+    if (googleTranslateScript) googleTranslateScript.remove();
+    googleTranslateScript = null;
+    throw error;
+  });
+
+  return googleTranslatePromise;
+}
+
+function waitForHindiTranslation() {
+  return new Promise((resolve, reject) => {
+    let attempts = 0;
+    const check = () => {
+      if (/[\u0900-\u097F]/.test(document.querySelector("main").textContent)) {
+        resolve();
+      } else if (attempts++ >= 150) {
+        reject(new Error("Google Translate did not translate the page content."));
+      } else {
+        window.setTimeout(check, 100);
+      }
+    };
+    check();
+  });
+}
+
+async function setPageLanguage(language) {
+  if (language === "en" && languageSwitch.getAttribute("aria-checked") === "true") {
+    setGoogleTranslateCookie("en");
+    window.location.reload();
+    return;
+  }
+
+  updateLanguageSwitch(language);
+  if (language === "hi") setGoogleTranslateCookie("hi");
+  languageTranslationStatus.classList.remove("is-error");
+  languageTranslationStatus.textContent = language === "hi" ? "Loading Hindi translation…" : "Switching to English…";
+  try {
+    const languageSelect = await loadGoogleTranslate();
+    await new Promise((resolve) => window.setTimeout(resolve, 500));
+    languageSelect.value = language === "hi" ? "hi" : "";
+    languageSelect.dispatchEvent(new Event("input", { bubbles: true }));
+    languageSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    if (language === "hi") await waitForHindiTranslation();
+    languageTranslationStatus.textContent = language === "hi"
+      ? "Page translated to Hindi by Google Translate."
+      : "Page language set to English.";
+  } catch (error) {
+    console.error("Could not change the page language.", error);
+    languageTranslationStatus.classList.add("is-error");
+    languageTranslationStatus.textContent = "Translation is unavailable. Check your connection and try again.";
+  }
+}
+
+updateLanguageSwitch("en");
+setGoogleTranslateCookie("en");
+
+languageSwitch.addEventListener("click", () => {
+  const nextLanguage = languageSwitch.getAttribute("aria-checked") === "true" ? "en" : "hi";
+  setPageLanguage(nextLanguage);
 });
 
 siteSearchClose.addEventListener("click", () => siteSearchDialog.close());

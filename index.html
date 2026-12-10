@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=126">
+  <link rel="stylesheet" href="styles.css?v=138">
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-  <script src="script.js?v=39" defer></script>
+  <script src="script.js?v=44" defer></script>
   <script src="hero-slider.js?v=5" defer></script>
 </head>
 <body>
@@ -35,6 +35,28 @@
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 5 5"/></svg>
       <span>Search</span>
     </button>
+    <button class="language-switch" id="language-switch" type="button" role="switch" aria-checked="false" aria-label="Page language: English" title="Switch page language to Hindi">
+      <span class="language-switch-label is-active" data-language-label="en" aria-hidden="true">ENGLISH</span>
+      <span class="language-switch-track" aria-hidden="true">
+        <svg class="language-flag language-flag-en" viewBox="0 0 120 64" preserveAspectRatio="none">
+          <rect width="120" height="64" fill="#173568"/>
+          <path d="M0 0 120 64M120 0 0 64" stroke="#fff" stroke-width="14"/>
+          <path d="M0 0 120 64M120 0 0 64" stroke="#c8102e" stroke-width="6"/>
+          <path d="M60 0v64M0 32h120" stroke="#fff" stroke-width="22"/>
+          <path d="M60 0v64M0 32h120" stroke="#c8102e" stroke-width="10"/>
+        </svg>
+        <svg class="language-flag language-flag-hi" viewBox="0 0 120 64" preserveAspectRatio="none">
+          <rect width="120" height="22" fill="#ff9933"/>
+          <rect y="22" width="120" height="21" fill="#fff"/>
+          <rect y="43" width="120" height="21" fill="#138808"/>
+          <circle cx="60" cy="32" r="9" fill="none" stroke="#000080" stroke-width="2"/>
+          <path d="M60 23v18m-9-9h18m-15.4-6.4 12.8 12.8m0-12.8L53.6 38.4m-2.2-3.4 17.2-6m-17.2 0 17.2 6" stroke="#000080" stroke-width="1"/>
+        </svg>
+        <span class="language-switch-thumb"></span>
+      </span>
+      <span class="language-switch-label" data-language-label="hi" aria-hidden="true">हिन्दी</span>
+    </button>
+    <span class="language-translation-status" id="language-translation-status" role="status" aria-live="polite"></span>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <a class="nav-link youtube-nav-link" href="#youtube-feature" aria-label="Explore the YouTube videos from @askamar" title="Explore on YouTube">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#f00" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12s0 3.5.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12s0-3.5-.5-5.8Z"/><path fill="#fff" d="m9.6 15.6 6.3-3.6-6.3-3.6z"/></svg>
@@ -46,21 +68,8 @@
       <a href="#last-stop">The next horizon</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="theme-switch" role="group" aria-label="Color theme">
-      <button class="theme-choice" type="button" data-theme-choice="bright" data-tooltip="Bright" aria-label="Bright theme" aria-pressed="false">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.3"/><path d="M10 1.8v2m0 12.4v2M1.8 10h2m12.4 0h2M4.2 4.2l1.4 1.4m8.8 8.8 1.4 1.4m0-11.6-1.4 1.4M5.6 14.4l-1.4 1.4"/></svg>
-        <span>Bright</span>
-      </button>
-      <button class="theme-choice" type="button" data-theme-choice="night" data-tooltip="Night" aria-label="Night theme" aria-pressed="true">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7.2 7.2 0 1 0 8.8 8.8Z"/></svg>
-        <span>Night</span>
-      </button>
-      <button class="theme-choice" type="button" data-theme-choice="pc" data-tooltip="PC theme" aria-label="Match PC theme" aria-pressed="false">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.3" y="3" width="15.4" height="10.5" rx="1.5"/><path d="M7 17h6m-3-3.5V17"/></svg>
-        <span>PC</span>
-      </button>
-    </div>
   </header>
+  <div id="google_translate_element" class="google-translate-host" aria-hidden="true"></div>
 
   <dialog class="site-search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
     <div class="site-search-toolbar">
@@ -276,19 +285,23 @@
           <div class="stop-marker"><span>01</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>VIETNAM · THE SOUTHERN GATE</span><span>CHAPTER I</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Ho Chi Minh City">
-            <svg class="stop-art art-saigon" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of Saigon's historic city hall">
-              <rect width="180" height="118" rx="7" fill="#f3d9b5"/>
-              <circle cx="145" cy="27" r="13" fill="#e99a5c"/>
-              <path d="M0 92c30-8 56-8 88 0s58 7 92 0v26H0z" fill="#a8c9bc"/>
-              <path d="M26 92h126V57l-14-10H40L26 57z" fill="#db8555" stroke="#98583e" stroke-width="2"/>
-              <path d="M20 57h138L90 39z" fill="#f0bd76" stroke="#98583e" stroke-width="2"/>
-              <path d="M74 39V20h31v19M79 20V12h21v8" fill="#db8555" stroke="#98583e" stroke-width="2"/>
-              <circle cx="90" cy="27" r="5" fill="#f6e5c4" stroke="#98583e"/>
-              <path d="M39 62h11v18H39zm20 0h11v18H59zm42 0h11v18h-11zm20 0h11v18h-11z" fill="#f6e5c4"/>
-              <path d="M80 92V70a10 10 0 0 1 20 0v22" fill="#f0bd76" stroke="#98583e" stroke-width="2"/>
-              <path d="M10 100c22-5 36-4 54 0m55 2c18-4 33-4 51 0" fill="none" stroke="#fff1d2" stroke-width="2"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Local Vietnamese phrases and a real-world view of Ho Chi Minh City">
+            <section class="local-phrase-card" aria-labelledby="saigon-local-phrases">
+              <p class="local-phrase-eyebrow">COMMON LOCAL EXPRESSIONS</p>
+              <h4 id="saigon-local-phrases">Phrases for tourists</h4>
+              <ul class="local-phrase-list">
+                <li><strong>Xin chào</strong> <span>(Sin chow) – Hello 👋</span></li>
+                <li><strong>Cảm ơn</strong> <span>(Gam un) – Thank you</span></li>
+                <li><strong>Tạm biệt</strong> <span>(Tam bee-et) – Goodbye</span></li>
+                <li><strong>Xin lỗi</strong> <span>(Sin loy) – Sorry / Excuse me</span></li>
+                <li><strong>Có</strong> <span>(Kaw) – Yes</span></li>
+                <li><strong>Không</strong> <span>(Khom) – No</span></li>
+                <li><strong>Bao nhiêu tiền?</strong> <span>(Bow nyew tee-en) – How much?</span></li>
+                <li><strong>Ngon quá!</strong> <span>(Ngon kwa) – Very delicious!</span></li>
+                <li><strong>Không cay</strong> <span>(Khom kai) – Not spicy</span></li>
+                <li><strong>Nhà vệ sinh ở đâu?</strong> <span>(Nya vay sin uh dow) – Where is the toilet?</span></li>
+              </ul>
+            </section>
             <figure class="stop-photo">
               <img src="images/cities/ho-chi-minh-city.jpg" alt="Ho Chi Minh City Hall in Saigon" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_09.JPG" target="_blank" rel="noopener noreferrer">Ho Chi Minh City Hall · Diego Delso</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
@@ -454,18 +467,23 @@
           <div class="stop-marker"><span>03</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>THAILAND · THE CITY OF ANGELS</span><span>CHAPTER III</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Bangkok">
-            <svg class="stop-art art-bangkok" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of a Bangkok riverside temple">
-              <rect width="180" height="118" rx="7" fill="#e8d2c9"/>
-              <circle cx="146" cy="24" r="13" fill="#eaa86c"/>
-              <path d="M0 91c26-7 47-6 69 0s45 7 67 0 31-5 44-1v28H0z" fill="#78a9aa"/>
-              <path d="M27 86h126M36 82h110l-9-24H45z" fill="#d77d59" stroke="#7b5141" stroke-width="2"/>
-              <path d="m39 58 16-14 16 14m-8 0 17-22 17 22m-8 0 17-14 17 14" fill="#efbb76" stroke="#7b5141" stroke-width="2"/>
-              <path d="M82 36V18l8-10 8 10v18" fill="#efbb76" stroke="#7b5141" stroke-width="2"/>
-              <path d="M51 62v18m18-18v18m42-18v18m18-18v18" stroke="#f6e6c6" stroke-width="4"/>
-              <path d="M0 102c20-5 35-5 53 0m30 0c20-5 35-5 53 0m24 0c8-2 14-2 20 0" fill="none" stroke="#d7ece3" stroke-width="2"/>
-              <path d="M16 87V64m-5 11h10m-5-11-4 6m4-6 4 6" stroke="#677d61" stroke-width="2"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Local Thai phrases and a real-world view of Bangkok">
+            <section class="local-phrase-card" aria-labelledby="bangkok-local-phrases">
+              <p class="local-phrase-eyebrow">COMMON LOCAL EXPRESSIONS</p>
+              <h4 id="bangkok-local-phrases">Phrases for tourists</h4>
+              <ul class="local-phrase-list">
+                <li><strong>สวัสดีครับ / สวัสดีค่ะ</strong> <span>(Sawatdee khrap / ka) – Hello</span></li>
+                <li><strong>ขอบคุณครับ / ขอบคุณค่ะ</strong> <span>(Khop khun khrap / ka) – Thank you</span></li>
+                <li><strong>ลาก่อน</strong> <span>(La gorn) – Goodbye</span></li>
+                <li><strong>ขอโทษครับ / ขอโทษค่ะ</strong> <span>(Kho thot khrap / ka) – Sorry / Excuse me</span></li>
+                <li><strong>ใช่ครับ / ใช่ค่ะ</strong> <span>(Chai khrap / ka) – Yes</span></li>
+                <li><strong>ไม่ใช่ครับ / ไม่ใช่ค่ะ</strong> <span>(Mai chai khrap / ka) – No</span></li>
+                <li><strong>ราคาเท่าไหร่?</strong> <span>(Raa-khaa thao-rai?) – How much?</span></li>
+                <li><strong>อร่อยมาก!</strong> <span>(Aroi mak!) – Very delicious!</span></li>
+                <li><strong>ไม่เผ็ด</strong> <span>(Mai phet) – Not spicy</span></li>
+                <li><strong>ห้องน้ำอยู่ที่ไหน?</strong> <span>(Hong nam yoo tee nai?) – Where is the toilet?</span></li>
+              </ul>
+            </section>
             <figure class="stop-photo">
               <img src="images/cities/bangkok.jpg" alt="Wat Arun temple on the Chao Phraya River in Bangkok" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_30.jpg" target="_blank" rel="noopener noreferrer">Wat Arun · Diego Delso</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
@@ -520,20 +538,23 @@
           <div class="stop-marker"><span>05</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>MALAYSIA · THE LAND-GATE CROSSING</span><span>CHAPTER V</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Padang Besar">
-            <svg class="stop-art art-padang" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of the Padang Besar rail station and border crossing">
-              <rect width="180" height="118" rx="7" fill="#d4e4d7"/>
-              <circle cx="147" cy="24" r="13" fill="#e9b46b"/>
-              <path d="M0 94h180v24H0z" fill="#8d9c7d"/>
-              <path d="M27 89h126V52H27z" fill="#f3e6c6" stroke="#647568" stroke-width="2"/>
-              <path d="M19 54h142L90 32z" fill="#c77750" stroke="#647568" stroke-width="2"/>
-              <path d="M71 32V21h38v11" fill="#efd29a" stroke="#647568" stroke-width="2"/>
-              <rect x="41" y="61" width="98" height="19" rx="2" fill="#47695d"/>
-              <text x="90" y="74" text-anchor="middle" fill="#f5e9cf" font-size="8" font-family="Arial" letter-spacing="1">PADANG BESAR</text>
-              <path d="M0 99h180m-180 9h180" stroke="#59665e" stroke-width="2"/>
-              <path d="M31 94l-7 14m28-14-7 14m28-14-7 14m28-14-7 14m28-14-7 14m28-14-7 14" stroke="#e9ddbd" stroke-width="2"/>
-              <path d="M13 44v48m-6-35h12m-6-13-4 7m4-7 4 7" fill="none" stroke="#617c63" stroke-width="2"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Local Malay phrases and a real-world view of Padang Besar">
+            <section class="local-phrase-card" aria-labelledby="padang-local-phrases">
+              <p class="local-phrase-eyebrow">COMMON LOCAL EXPRESSIONS</p>
+              <h4 id="padang-local-phrases">Phrases for tourists</h4>
+              <ul class="local-phrase-list">
+                <li><strong>Hai</strong> <span>(Hai) – Hello</span></li>
+                <li><strong>Terima kasih</strong> <span>(Tuh-ree-muh kah-seh) – Thank you</span></li>
+                <li><strong>Selamat tinggal</strong> <span>(Suh-lah-mat ting-gal) – Goodbye</span></li>
+                <li><strong>Maaf</strong> <span>(Mah-ahf) – Sorry / Excuse me</span></li>
+                <li><strong>Ya</strong> <span>(Yah) – Yes</span></li>
+                <li><strong>Tidak</strong> <span>(Tee-dahk) – No</span></li>
+                <li><strong>Berapa harga ini?</strong> <span>(Buh-rah-pah har-gah ee-nee?) – How much is this?</span></li>
+                <li><strong>Sedap!</strong> <span>(Suh-dahp) – Delicious!</span></li>
+                <li><strong>Tidak pedas</strong> <span>(Tee-dahk puh-dahs) – Not spicy</span></li>
+                <li><strong>Di mana tandas?</strong> <span>(Dee mah-nah tahn-dahs?) – Where is the toilet?</span></li>
+              </ul>
+            </section>
             <figure class="stop-photo">
               <img src="images/cities/padang-besar.jpg" alt="Padang Besar KTM railway station exterior" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Padang_Besar_KTM_Exterior_20231224_105246.jpg" target="_blank" rel="noopener noreferrer">Padang Besar station · Wiki Farazi</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></figcaption>
@@ -619,19 +640,23 @@
           <div class="stop-marker"><span>08</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>INDONESIA · THE ISLAND HORIZON</span><span>CHAPTER VIII</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Batam Island">
-            <svg class="stop-art art-batam" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of Batam's Barelang Bridge and tropical island">
-              <rect width="180" height="118" rx="7" fill="#f0d6b7"/>
-              <circle cx="145" cy="24" r="14" fill="#e99260"/>
-              <path d="M0 75c31-10 57-9 87 0s59 10 93 0v43H0z" fill="#75aaa1"/>
-              <path d="M0 98c19-5 35-5 53 0s34 5 52 0 35-5 53 0 17 4 22 2" fill="none" stroke="#d5eee0" stroke-width="2"/>
-              <path d="M12 80c33-9 57-8 83 0s49 10 73 0" fill="none" stroke="#6b5543" stroke-width="4"/>
-              <path d="M26 82 48 43l18 37m38 3 21-45 19 42m-49 1-7-31m15 33 8-32" fill="none" stroke="#f2e8d0" stroke-width="2"/>
-              <path d="M49 43h78" stroke="#f2e8d0" stroke-width="2"/>
-              <path d="M159 82V45m-1 6-14-11m14 11 12-14m-12 14-17 1m17-1 16 4" fill="none" stroke="#4f775b" stroke-width="2"/>
-              <path d="M159 45c-8-10-10-15-10-19 8 2 12 8 11 16 4-9 10-13 17-13-2 8-8 13-16 16" fill="#70936a"/>
-              <path d="M157 82v12" stroke="#4f775b" stroke-width="3"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Local Indonesian phrases and a real-world view of Batam Island">
+            <section class="local-phrase-card" aria-labelledby="batam-local-phrases">
+              <p class="local-phrase-eyebrow">COMMON LOCAL EXPRESSIONS</p>
+              <h4 id="batam-local-phrases">Phrases for tourists</h4>
+              <ul class="local-phrase-list">
+                <li><strong>Halo</strong> <span>(Hah-loh) – Hello</span></li>
+                <li><strong>Terima kasih</strong> <span>(Tuh-ree-mah kah-see) – Thank you</span></li>
+                <li><strong>Sampai jumpa</strong> <span>(Sahm-pai joom-pah) – Goodbye / See you</span></li>
+                <li><strong>Maaf / Permisi</strong> <span>(Mah-ahf / per-mee-see) – Sorry / Excuse me</span></li>
+                <li><strong>Ya</strong> <span>(Yah) – Yes</span></li>
+                <li><strong>Tidak / Nggak</strong> <span>(Tee-dahk / ngahk) – No</span></li>
+                <li><strong>Berapa harganya?</strong> <span>(Buh-rah-pah har-gah-nyah?) – How much?</span></li>
+                <li><strong>Enak sekali!</strong> <span>(Eh-nahk suh-kah-lee) – Very delicious!</span></li>
+                <li><strong>Tidak pedas</strong> <span>(Tee-dahk puh-dahs) – Not spicy</span></li>
+                <li><strong>Di mana toilet?</strong> <span>(Dee mah-nah toh-ee-let?) – Where is the toilet?</span></li>
+              </ul>
+            </section>
             <figure class="stop-photo">
               <img src="images/cities/batam.jpg" alt="Barelang Bridge crossing the water in Batam" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Barelang_Bridge,_Batam.jpg" target="_blank" rel="noopener noreferrer">Barelang Bridge · Soham Banerjee</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
