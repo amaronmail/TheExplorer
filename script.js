@@ -274,6 +274,11 @@ const journeyStops = [
   { city: "Johor Bahru", region: "Malaysia · Chapter VII", coordinates: [1.4927, 103.7414], photo: "images/cities/johor-bahru.jpg", photoAlt: "Sultan Abu Bakar Mosque entrance in Johor Bahru", photoTitle: "Sultan Abu Bakar Mosque", photographer: "Chongkian", photoSource: "https://commons.wikimedia.org/wiki/File:Sultan_Abu_Bakar_Mosque_-_Entrance_Gate.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
   { city: "Batam Island", region: "Indonesia · Chapter VIII", coordinates: [1.1281, 104.0533], photo: "images/cities/batam.jpg", photoAlt: "Barelang Bridge crossing the water in Batam", photoTitle: "Barelang Bridge", photographer: "Soham Banerjee", photoSource: "https://commons.wikimedia.org/wiki/File:Barelang_Bridge,_Batam.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" }
 ];
+journeyStops.push(
+  { ...journeyStops[7], region: "Malaysia · Return leg" },
+  { ...journeyStops[6], region: "Malaysia · Return leg" },
+  { ...journeyStops[0], region: "India · Journey end" }
+);
 const journeyLegs = [
   { destination: 1, mode: "flight", coordinates: [journeyStops[0].coordinates, journeyStops[1].coordinates] },
   { destination: 2, mode: "road", coordinates: [journeyStops[1].coordinates, journeyStops[2].coordinates] },
@@ -283,7 +288,10 @@ const journeyLegs = [
   { destination: 5, mode: "road", coordinates: [journeyStops[4].coordinates, journeyStops[5].coordinates] },
   { destination: 6, mode: "rail", coordinates: [journeyStops[5].coordinates, journeyStops[6].coordinates] },
   { destination: 7, mode: "road", coordinates: [journeyStops[6].coordinates, journeyStops[7].coordinates] },
-  { destination: 8, mode: "ferry", coordinates: [journeyStops[7].coordinates, journeyStops[8].coordinates] }
+  { destination: 8, mode: "ferry", coordinates: [journeyStops[7].coordinates, journeyStops[8].coordinates] },
+  { destination: 9, mode: "ferry", coordinates: [journeyStops[8].coordinates, journeyStops[9].coordinates] },
+  { destination: 10, mode: "road", coordinates: [journeyStops[9].coordinates, journeyStops[10].coordinates] },
+  { destination: 11, mode: "flight", coordinates: [journeyStops[10].coordinates, journeyStops[11].coordinates] }
 ];
 const routeMarkers = [];
 const routeLegLayers = [];

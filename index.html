@@ -64,8 +64,9 @@
         <span aria-hidden="true">↗</span>
       </a>
       <a class="nav-link" href="#route">Follow the passage <span aria-hidden="true">↘</span></a>
+      <a href="#route-map">Map</a>
       <a href="#field-notes">Find notes</a>
-      <a href="#last-stop">The next horizon</a>
+      <a href="#next-horizon">The next horizon</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -97,7 +98,7 @@
           <p class="eyebrow"><span class="hero-live-dot"></span> THE JOURNEY STARTS HERE</p>
           <h1 id="hero-country-title">VIETNAM<span>.</span></h1>
           <p class="hero-description" id="hero-country-description">From the electric energy of Saigon to quiet coastal escapes — follow the real journey across Vietnam and beyond.</p>
-          <a class="ink-button" href="#route">EXPLORE THE JOURNEY <span aria-hidden="true">↗</span></a>
+          <a class="ink-button hero-journey-button" href="#route">EXPLORE THE JOURNEY <span aria-hidden="true">↗</span></a>
           <p class="hero-coordinates"><span id="hero-country-kicker">COUNTRY 01 / 04</span><span> · </span><span id="hero-country-subtitle">SOUTHEAST ASIA, UNFILTERED</span></p>
         </div>
         <div class="hero-discoveries" aria-label="Choose a destination">
@@ -120,7 +121,7 @@
       <div class="hero-bottomline"><span>INDIA → VIETNAM → THAILAND → MALAYSIA → INDONESIA</span><a href="#route">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
     </section>
 
-    <section class="prologue reveal" id="field-notes">
+    <section class="prologue reveal">
       <div class="prologue-label"><span class="stamp-star">✳</span> A NOTE FROM THE NAVIGATOR</div>
       <div class="prologue-copy">
         <p class="eyebrow">LESS SCROLLING. MORE EXPLORING.</p>
@@ -242,12 +243,13 @@
         <aside class="passage-map" id="route-map" aria-labelledby="map-title">
           <div class="map-heading">
             <button class="map-heading-trigger" id="map-open-button" type="button" aria-haspopup="dialog" aria-controls="map-dialog">
-              <span class="eyebrow">A GEOGRAPHIC CHART</span>
+              <span class="eyebrow">A GEOGRAPHIC MAP</span>
               <span class="map-heading-title" id="map-title">The route, on the ground.</span>
+              <span class="map-heading-hint">CLICK TO ENLARGE MAP <span aria-hidden="true">↗</span></span>
             </button>
             <span class="map-compass" aria-hidden="true">N</span>
           </div>
-          <div class="route-chart" id="route-map-canvas" role="region" aria-label="Interactive OpenStreetMap from New Delhi through eight journey stops"></div>
+          <div class="route-chart" id="route-map-canvas" role="region" aria-label="Interactive OpenStreetMap from New Delhi through eleven journey stops and back to New Delhi"></div>
           <p class="map-status" id="map-status" role="status" aria-live="polite">Loading the real map…</p>
           <div class="map-legend" aria-label="Route transport key">
             <span class="road-key"><i aria-hidden="true"></i>ROAD / BUS</span>
@@ -256,7 +258,7 @@
             <span class="ferry-key"><i aria-hidden="true"></i>FERRY</span>
           </div>
           <div class="map-readout" aria-live="polite" aria-atomic="true">
-            <span class="readout-number" id="map-current-number">01 / 09</span>
+            <span class="readout-number" id="map-current-number">01 / 12</span>
             <span class="readout-copy"><small>NOW ON THE CHART</small><strong id="map-current-city">New Delhi</strong><small id="map-current-region">India · Journey origin</small></span>
             <figure class="readout-photo">
               <a id="map-current-photo-link" href="https://commons.wikimedia.org/wiki/File:India_Gate,_New_Delhi_from_West.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the India Gate photo source">
@@ -266,16 +268,28 @@
             </figure>
             <span class="readout-spark" aria-hidden="true">✳</span>
           </div>
-          <nav class="map-index" aria-label="Select a journey chapter">
-            <span class="map-origin-label" aria-current="location"><span>01</span><span class="map-index-place">New Delhi<small>India</small></span></span>
-            <a href="#saigon" data-map-stop="1"><span>02</span><span class="map-index-place">Saigon<small>Vietnam</small></span></a>
-            <a href="#vung-tau" data-map-stop="2"><span>03</span><span class="map-index-place">Vung Tau<small>Vietnam</small></span></a>
-            <a href="#bangkok" data-map-stop="3"><span>04</span><span class="map-index-place">Bangkok<small>Thailand</small></span></a>
-            <a href="#hat-yai" data-map-stop="4"><span>05</span><span class="map-index-place">Hat Yai<small>Thailand</small></span></a>
-            <a href="#padang-besar" data-map-stop="5"><span>06</span><span class="map-index-place">Padang Besar<small>Malaysia</small></span></a>
-            <a href="#kuala-lumpur" data-map-stop="6"><span>07</span><span class="map-index-place">Kuala Lumpur<small>Malaysia</small></span></a>
-            <a href="#johor-bahru" data-map-stop="7"><span>08</span><span class="map-index-place">Johor Bahru<small>Malaysia</small></span></a>
-            <a href="#last-stop" data-map-stop="8"><span>09</span><span class="map-index-place">Batam<small>Indonesia</small></span></a>
+          <nav class="map-index" aria-label="Select a journey stop">
+            <svg class="map-mode-library" aria-hidden="true" focusable="false">
+              <symbol id="map-mode-flight" viewBox="0 0 24 24"><path d="m17.8 19.2-1.8-8.2 3.5-3.5a2.1 2.1 0 0 0-3-3L13 8l-8.2-1.8-1.3 1.3 6.6 3.7-3.7 3.7-2.8-1.1-1.2 1.2 4.5 2.8 2.8 4.5 1.2-1.2-1.1-2.8 3.7-3.7 4.3 6.6z"/></symbol>
+              <symbol id="map-mode-bus" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12H3V6a2 2 0 0 1 2-2Z"/><path d="M3 11h18M7 7h.01M17 7h.01M7 15h.01M17 15h.01M6 18v2m12-2v2"/></symbol>
+              <symbol id="map-mode-van" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h10l6 5v7H3z"/><path d="M3 12h18M7 8h4v4H7zM13 8h2l4 4h-6zM6 18v2m12-2v2M7 16h.01M17 16h.01"/></symbol>
+              <symbol id="map-mode-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m12 8-2 5 4 2-1 6M10 13l-4 4M13 9l4 3 3 1M13 15l-4 6"/></symbol>
+              <symbol id="map-mode-high-speed-rail" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12H3V6a2 2 0 0 1 2-2Z"/><path d="M7 8h10v4H7zM3 15h18M7 18h.01M17 18h.01M7 21l2-3m8 3-2-3M1 7h2M1 11h2"/></symbol>
+              <symbol id="map-mode-metro" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 11h16M8 7h.01M16 7h.01M8 19l-2 3m10-3 2 3M3 22h18"/></symbol>
+              <symbol id="map-mode-ferry" viewBox="0 0 24 24"><path d="M4 17h16l-2.5 4h-11L4 17Z"/><path d="M7 17V8h10v9M11 8V4h5l4 4M3 22c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/></symbol>
+            </svg>
+            <span class="map-origin-label" aria-current="location"><span>01</span><span class="map-index-place">New Delhi<small>India</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--flight" viewBox="0 0 24 24"><use href="#map-mode-flight"></use></svg></span></span>
+            <a href="#saigon" data-map-stop="1"><span>02</span><span class="map-index-place">Saigon<small>Vietnam</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--van" viewBox="0 0 24 24"><use href="#map-mode-van"></use></svg></span></a>
+            <a href="#vung-tau" data-map-stop="2"><span>03</span><span class="map-index-place">Vung Tau<small>Vietnam</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--flight" viewBox="0 0 24 24"><use href="#map-mode-flight"></use></svg></span></a>
+            <a href="#bangkok" data-map-stop="3"><span>04</span><span class="map-index-place">Bangkok<small>Thailand</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--bus" viewBox="0 0 24 24"><use href="#map-mode-bus"></use></svg></span></a>
+            <a href="#hat-yai" data-map-stop="4"><span>05</span><span class="map-index-place">Hat Yai<small>Thailand</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--walk" viewBox="0 0 24 24"><use href="#map-mode-walk"></use></svg></span></a>
+            <a href="#padang-besar" data-map-stop="5"><span>06</span><span class="map-index-place">Padang Besar<small>Malaysia</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--high-speed-rail" viewBox="0 0 24 24"><use href="#map-mode-high-speed-rail"></use></svg></span></a>
+            <a href="#kuala-lumpur" data-map-stop="6"><span>07</span><span class="map-index-place">Kuala Lumpur<small>Malaysia</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--bus" viewBox="0 0 24 24"><use href="#map-mode-bus"></use></svg><svg class="map-mode-icon map-mode-icon--metro" viewBox="0 0 24 24"><use href="#map-mode-metro"></use></svg></span></a>
+            <a href="#johor-bahru" data-map-stop="7"><span>08</span><span class="map-index-place">Johor Bahru<small>Malaysia</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--ferry" viewBox="0 0 24 24"><use href="#map-mode-ferry"></use></svg></span></a>
+            <a href="#last-stop" data-map-stop="8"><span>09</span><span class="map-index-place">Batam<small>Indonesia</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--ferry" viewBox="0 0 24 24"><use href="#map-mode-ferry"></use></svg></span></a>
+            <a href="#route-map" data-map-stop="9"><span>10</span><span class="map-index-place">Johor Bahru<small>Malaysia</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--bus" viewBox="0 0 24 24"><use href="#map-mode-bus"></use></svg></span></a>
+            <a href="#route-map" data-map-stop="10"><span>11</span><span class="map-index-place">Sepang District<small>Malaysia</small></span><span class="map-index-mode" aria-hidden="true"><svg class="map-mode-icon map-mode-icon--flight" viewBox="0 0 24 24"><use href="#map-mode-flight"></use></svg></span></a>
+            <a href="#route-map" data-map-stop="11"><span>12</span><span class="map-index-place">New Delhi<small>India</small></span></a>
           </nav>
           <p class="map-footnote">MAP DATA © OPENSTREETMAP CONTRIBUTORS · ROUTE LINES ARE SCHEMATIC</p>
         </aside>
@@ -311,10 +325,10 @@
             <p class="stop-subtitle">Let Saigon set the compass.</p>
             <div class="stop-itinerary" style="grid-area: copy; align-self: start; max-width: 660px; margin: 0; color: #b6cbd0; font-size: 13px; line-height: 1.75;">
               <h4 style="margin: 0 0 12px; color: #51e0cf; font-size: 15px;">Top Tourist Attractions &amp; Day-by-Day Sightseeing Itinerary</h4>
-              <ul style="margin: 0 0 14px; padding-left: 22px; list-style-type: '★ ';"><li><strong>Day 1 - District 1 - 6 attractions</strong></li><li><strong>Day 2 - District 3 - 5 attractions</strong></li><li><strong>Day 3 - District 5 - 4 attractions</strong></li></ul>
+              <ul style="margin: 0 0 14px; padding-left: 22px; list-style-type: '★ ';"><li><strong>Day 1 - District 1</strong></li><li><strong>Day 2 - District 3</strong></li><li><strong>Day 3 - District 5</strong></li></ul>
               <div style="display: grid; grid-template-columns: 1fr; gap: 14px;">
                 <section>
-                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">District 1 – Historic Saigon &amp; City Highlights</h5>
+                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">DAY 1 - District 1 – Historic Saigon &amp; City Highlights</h5>
                   <table style="width: 100%; border-collapse: collapse; border: none;">
                     <thead>
                       <tr style="border: none;">
@@ -332,9 +346,10 @@
                       <tr><td style="padding: 5px 8px; border: none;">6</td><td style="padding: 5px 8px; border: none;">Saigon Central Post Office</td><td style="padding: 5px 8px; border: none;">Colonial Architecture</td></tr>
                     </tbody>
                   </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>Independence Palace → Notre-Dame Cathedral → Saigon Central Post Office → Jade Emperor Pagoda → Ben Thanh Market → Nguyen Hue Walking Street</p>
                 </section>
                 <section>
-                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">District 3 – Historical Heritage &amp; Religious Sites</h5>
+                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">DAY 2 - District 3 – Historical Heritage &amp; Religious Sites</h5>
                   <table style="width: 100%; border-collapse: collapse; border: none;">
                     <thead>
                       <tr style="border: none;">
@@ -351,9 +366,10 @@
                       <tr><td style="padding: 5px 8px; border: none;">5</td><td style="padding: 5px 8px; border: none;">Turtle Lake</td><td style="padding: 5px 8px; border: none;">Scenic City Landmark</td></tr>
                     </tbody>
                   </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>Tan Dinh Church (Pink Church) → Secret Weapons Bunker → War Remnants Museum → Vinh Nghiem Pagoda → Turtle Lake</p>
                 </section>
                 <section>
-                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">District 5 – Chinatown (Cho Lon)</h5>
+                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">DAY 3 - District 5 – Chinatown (Cho Lon)</h5>
                   <table style="width: 100%; border-collapse: collapse; border: none;">
                     <thead>
                       <tr style="border: none;">
@@ -369,6 +385,7 @@
                       <tr><td style="padding: 5px 8px; border: none;">4</td><td style="padding: 5px 8px; border: none;">Van Phat Temple</td><td style="padding: 5px 8px; border: none;">Ten Thousand Buddhas Temple</td></tr>
                     </tbody>
                   </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>St. Francis Xavier Church (Cha Tam) → St. Joan of Arc Church → Thien Hau Pagoda → Van Phat Temple</p>
                 </section>
               </div>
             </div>
@@ -384,17 +401,7 @@
           <div class="stop-marker"><span>02</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>VIETNAM · THE COASTAL PAUSE</span><span>CHAPTER II</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Vung Tau">
-            <svg class="stop-art art-vungtau" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of the Christ statue overlooking Vung Tau Bay">
-              <rect width="180" height="118" rx="7" fill="#c8e3dc"/>
-              <circle cx="145" cy="25" r="14" fill="#efb16e"/>
-              <path d="M0 76 41 48l27 25 32-35 80 46v34H0z" fill="#718f78"/>
-              <path d="m0 88 47-16 40 14 42-16 51 14v34H0z" fill="#70aaa1"/>
-              <path d="M0 100c18-5 33-5 51 0s34 5 52 0 34-5 52 0 18 5 25 2v16H0z" fill="#377d7c"/>
-              <path d="M86 56V31m-12 8h24m-12-8-7-8m7 8 7-8m-8 25-8 9m8-9 8 9" fill="none" stroke="#f4ead1" stroke-width="4" stroke-linecap="round"/>
-              <path d="M84 55v20h5V55m-14-5-8 10m35-10 8 10" fill="none" stroke="#f4ead1" stroke-width="3" stroke-linecap="round"/>
-              <path d="M18 106c13-4 23-4 37 0m38 0c13-4 23-4 37 0m20 1c8-3 15-3 24 0" fill="none" stroke="#d8eee0" stroke-width="2"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Real-world view of Vung Tau">
             <figure class="stop-photo">
               <img src="images/cities/vung-tau.jpg" alt="Christ of Vung Tau statue overlooking the coast" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Jesus_in_Vung_Tau.jpg" target="_blank" rel="noopener noreferrer">Christ of Vung Tau · Chris Phan</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></figcaption>
@@ -429,6 +436,7 @@
                       <tr><td style="padding: 5px 8px; border: none;">7</td><td style="padding: 5px 8px; border: none;">Vung Tau Night Market</td><td style="padding: 5px 8px; border: none;">Night Market &amp; Seafood</td></tr>
                     </tbody>
                   </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>Christ the King Statue → Vung Tau Lighthouse → Bach Dinh (White Palace) → Our Lady of Bai Dau Shrine → Thich Ca Phat Dai → Back Beach → Vung Tau Night Market</p>
                 </section>
                 <section>
                   <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">DAY 2 – Island Temple &amp; Buddhist Heritage</h5>
@@ -446,6 +454,7 @@
                       <tr><td style="padding: 5px 8px; border: none;">3</td><td style="padding: 5px 8px; border: none;">Back Beach (Leisure Visit)</td><td style="padding: 5px 8px; border: none;">Beach Relaxation</td></tr>
                     </tbody>
                   </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>Hon Ba Temple → Niet Ban Tinh Xa → Back Beach (Leisure Visit)</p>
                 </section>
               </div>
             </div>
@@ -491,10 +500,83 @@
             </div>
             <h3><span class="stop-city-name">Bangkok</span><span class="stop-country">Thailand</span></h3>
             <p class="stop-subtitle">Follow the river into the city.</p>
-            <p>Give Bangkok a few days: ride the Chao Phraya riverboats, visit the Grand Palace and Wat Pho while observing local customs, then let Chinatown's evening food stalls choose dinner. Keep a little energy for the long southbound ride ahead.</p>
+            <div class="stop-itinerary" style="grid-area: copy; align-self: start; max-width: 660px; margin: 0; color: #b6cbd0; font-size: 13px; line-height: 1.75;">
+              <h4 style="margin: 0 0 12px; color: #51e0cf; font-size: 15px;">Top Tourist Attractions &amp; Day-by-Day Sightseeing Itinerary</h4>
+              <ul style="margin: 0 0 14px; padding-left: 22px; list-style-type: '★ ';">
+                <li><strong>Day 1 – Historic Bangkok &amp; Old City</strong></li>
+                <li><strong>Day 2 – Riverside Bangkok &amp; Thonburi</strong></li>
+                <li><strong>Day 3 – Modern Bangkok &amp; Sikh Heritage</strong></li>
+              </ul>
+              <div style="display: grid; grid-template-columns: 1fr; gap: 14px;">
+                <section>
+                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">Day 1 – Historic Bangkok &amp; Old City</h5>
+                  <table style="width: 100%; border-collapse: collapse; border: none;">
+                    <thead>
+                      <tr style="border: none;">
+                        <th style="width: 12%; padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">No.</th>
+                        <th style="width: 48%; padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">Tourist Attraction</th>
+                        <th style="padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">Main Attraction</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td style="padding: 5px 8px; border: none;">1</td><td style="padding: 5px 8px; border: none;">The Grand Palace</td><td style="padding: 5px 8px; border: none;">Royal Palace &amp; Thai Architecture</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">2</td><td style="padding: 5px 8px; border: none;">Wat Phra Kaew</td><td style="padding: 5px 8px; border: none;">Temple of the Emerald Buddha</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">3</td><td style="padding: 5px 8px; border: none;">Wat Pho</td><td style="padding: 5px 8px; border: none;">Reclining Buddha Temple</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">4</td><td style="padding: 5px 8px; border: none;">Wat Saket (Golden Mount)</td><td style="padding: 5px 8px; border: none;">Golden Chedi &amp; Panoramic City Views</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">5</td><td style="padding: 5px 8px; border: none;">Bangkok City Library</td><td style="padding: 5px 8px; border: none;">Public Library &amp; Cultural Learning Centre</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">6</td><td style="padding: 5px 8px; border: none;">Khao San Road</td><td style="padding: 5px 8px; border: none;">Street Food, Shopping &amp; Nightlife</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>Grand Palace → Wat Phra Kaew → Wat Pho → Wat Saket → Bangkok City Library → Khao San Road</p>
+                </section>
+                <section>
+                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">Day 2 – Riverside Bangkok &amp; Thonburi</h5>
+                  <p style="margin: 0 0 8px;"></p>
+                  <table style="width: 100%; border-collapse: collapse; border: none;">
+                    <thead>
+                      <tr style="border: none;">
+                        <th style="width: 12%; padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">No.</th>
+                        <th style="width: 48%; padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">Tourist Attraction</th>
+                        <th style="padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">Main Attraction</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td style="padding: 5px 8px; border: none;">1</td><td style="padding: 5px 8px; border: none;">Wat Arun</td><td style="padding: 5px 8px; border: none;">Temple of Dawn</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">2</td><td style="padding: 5px 8px; border: none;">Chao Phraya River</td><td style="padding: 5px 8px; border: none;">River Cruise &amp; Scenic City Views</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">3</td><td style="padding: 5px 8px; border: none;">ICONSIAM</td><td style="padding: 5px 8px; border: none;">Luxury Shopping &amp; Indoor Floating Market</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">4</td><td style="padding: 5px 8px; border: none;">Pak Khlong Talat</td><td style="padding: 5px 8px; border: none;">Traditional Flower Market</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">5</td><td style="padding: 5px 8px; border: none;">Asiatique The Riverfront</td><td style="padding: 5px 8px; border: none;">Riverside Shopping &amp; Entertainment</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>Wat Arun → Chao Phraya River → ICONSIAM → Pak Khlong Talat → Asiatique The Riverfront</p>
+                </section>
+                <section>
+                  <h5 style="margin: 0 0 8px; color: #ff765f; font-size: 14px; line-height: 1.35; text-decoration: underline;">Day 3 – Modern Bangkok, Shopping &amp; Sikh Religious Heritage</h5>
+                  <p style="margin: 0 0 8px;"></p>
+                  <table style="width: 100%; border-collapse: collapse; border: none;">
+                    <thead>
+                      <tr style="border: none;">
+                        <th style="width: 12%; padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">No.</th>
+                        <th style="width: 48%; padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">Tourist Attraction</th>
+                        <th style="padding: 5px 8px; border: none; text-align: left; text-decoration: underline;">Main Attraction</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td style="padding: 5px 8px; border: none;">1</td><td style="padding: 5px 8px; border: none;">Siri Guru Singh Sabha Gurdwara</td><td style="padding: 5px 8px; border: none;">Sikh Place of Worship &amp; Religious Heritage</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">2</td><td style="padding: 5px 8px; border: none;">Jim Thompson House</td><td style="padding: 5px 8px; border: none;">Traditional Thai House &amp; Silk Museum</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">3</td><td style="padding: 5px 8px; border: none;">MBK Center</td><td style="padding: 5px 8px; border: none;">Shopping &amp; Souvenirs</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">4</td><td style="padding: 5px 8px; border: none;">Siam Paragon</td><td style="padding: 5px 8px; border: none;">Luxury Shopping &amp; Entertainment</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">5</td><td style="padding: 5px 8px; border: none;">Erawan Shrine</td><td style="padding: 5px 8px; border: none;">Famous Hindu Shrine</td></tr>
+                      <tr><td style="padding: 5px 8px; border: none;">6</td><td style="padding: 5px 8px; border: none;">Lumphini Park</td><td style="padding: 5px 8px; border: none;">Urban Green Space &amp; Lake</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin: 10px 0 0;"><strong class="sightseeing-route-label">Recommended sightseeing route:</strong><br>Siri Guru Singh Sabha Gurdwara → Jim Thompson House → MBK Center → Siam Paragon → Erawan Shrine → Lumphini Park</p>
+                </section>
+              </div>
+            </div>
             <div class="stop-facts">
               <div><span class="fact-label">STAY</span><span>2–4 nights, depending on your pace</span></div>
-              <div><span class="fact-label">WANDER</span><span>Old Town · riverside · Chinatown</span></div>
+              <div><span class="fact-label">WANDER</span><span>Old Town · riverside ferry · Chinatown</span></div>
               <div><span class="fact-label">NEXT LEG</span><span>Overnight intercity bus to Hat Yai</span></div>
             </div>
           </div>
@@ -504,26 +586,13 @@
           <div class="stop-marker"><span>04</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>THAILAND · THE SOUTHBOUND MILE</span><span>CHAPTER IV</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Hat Yai">
-            <svg class="stop-art art-hatyai" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of a coach travelling south to Hat Yai">
-              <rect width="180" height="118" rx="7" fill="#f3dfb2"/>
-              <circle cx="143" cy="25" r="14" fill="#e69a58"/>
-              <path d="M0 80c37-11 60-10 91 0s58 9 89-1v39H0z" fill="#9abc83"/>
-              <path d="M0 100h180" stroke="#5d6960" stroke-width="18"/>
-              <path d="M0 100h180" stroke="#f5e8c7" stroke-width="2" stroke-dasharray="11 9"/>
-              <path d="M23 45h97a12 12 0 0 1 12 12v28H18V51a6 6 0 0 1 5-6" fill="#d96f50" stroke="#874e3d" stroke-width="2"/>
-              <path d="M31 51h23v18H31zm29 0h23v18H60zm29 0h23v18H89z" fill="#c4e0d7"/>
-              <path d="M132 68h13V56l-13-7" fill="#f0c77d" stroke="#874e3d" stroke-width="2"/>
-              <circle cx="42" cy="85" r="9" fill="#344c45"/><circle cx="111" cy="85" r="9" fill="#344c45"/>
-              <circle cx="42" cy="85" r="4" fill="#efe5cd"/><circle cx="111" cy="85" r="4" fill="#efe5cd"/>
-              <path d="M151 79V44m-8 19 8-11 8 11m-23 23V55m-6 13 6-9 6 9" fill="none" stroke="#657d61" stroke-width="2"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Real-world view of Hat Yai">
             <figure class="stop-photo">
               <img src="images/cities/hat-yai.jpg" alt="Hat Yai skyline with mountains in the background" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:May_-_2025_Hat_Yai_City_skyline_landscape_and_Mountain_scenery_behind.jpg" target="_blank" rel="noopener noreferrer">Hat Yai skyline · TomMumuPangPangEmma</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></figcaption>
             </figure>
             </div>
-            <h3><span class="stop-city-name">Hat Yai, by bus</span><span class="stop-country">Thailand</span></h3>
+            <h3><span class="stop-city-name">Hat Yai</span><span class="stop-country">Thailand</span></h3>
             <p class="stop-subtitle">Let the night carry you south.</p>
             <p>Take an overnight coach from Bangkok's southern bus terminal toward Hat Yai. The journey is long—often around 12–14 hours, depending on the service and traffic—so choose a reputable operator, bring water and a warm layer, and confirm your arrival terminal.</p>
             <div class="stop-facts">
@@ -575,18 +644,7 @@
           <div class="stop-marker"><span>06</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>MALAYSIA · THE CITY OF CONTRASTS</span><span>CHAPTER VI</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Kuala Lumpur">
-            <svg class="stop-art art-kl" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of Kuala Lumpur's Petronas Twin Towers">
-              <rect width="180" height="118" rx="7" fill="#c7e0da"/>
-              <circle cx="145" cy="24" r="13" fill="#f1bb70"/>
-              <path d="M0 96c26-9 49-9 76 0s51 9 77 0 20-6 27-4v26H0z" fill="#80aa87"/>
-              <path d="M50 94V42h12V30h8V18h8v76m24 0V18h8v12h8v12h12v52" fill="#e8e4d4" stroke="#4d746b" stroke-width="2"/>
-              <path d="M67 43h38M64 54h46M62 65h50M61 77h54" stroke="#d08a60" stroke-width="2"/>
-              <path d="M78 20V9h5v11m27 0V9h5v11" stroke="#4d746b" stroke-width="2"/>
-              <path d="M78 18h32m-32 8h32" stroke="#4d746b" stroke-width="2"/>
-              <path d="M10 95V68m-7 12 7-10 7 10m138 14V70m-7 12 7-10 7 10" fill="none" stroke="#4e765a" stroke-width="2"/>
-              <path d="M0 105c17-4 30-4 46 0m94 0c15-4 25-4 40 0" fill="none" stroke="#d6e8cd" stroke-width="2"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Real-world view of Kuala Lumpur">
             <figure class="stop-photo">
               <img src="images/cities/kuala-lumpur.jpg" alt="Petronas Twin Towers in Kuala Lumpur" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg" target="_blank" rel="noopener noreferrer">Petronas Twin Towers · CEphoto, Uwe Aranas</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
@@ -607,19 +665,7 @@
           <div class="stop-marker"><span>07</span><i class="marker-dot"></i></div>
           <div class="stop-card">
             <div class="stop-meta"><span>MALAYSIA · THE SOUTHERN PORT</span><span>CHAPTER VII</span></div>
-            <div class="stop-visuals" role="group" aria-label="Hand-drawn and real-world views of Johor Bahru">
-            <svg class="stop-art art-jb" viewBox="0 0 180 118" role="img" aria-label="Colourful drawing of a ferry leaving Johor Bahru harbour">
-              <rect width="180" height="118" rx="7" fill="#f0d9b8"/>
-              <circle cx="144" cy="24" r="13" fill="#e7935b"/>
-              <path d="M0 75h180v43H0z" fill="#73a8a0"/>
-              <path d="M0 104c19-5 34-5 53 0s33 5 51 0 34-5 51 0 19 5 25 3" fill="none" stroke="#d2ece0" stroke-width="2"/>
-              <path d="M15 77V48h22v29m8 0V34h27v43m7 0V55h18v22" fill="#c67852" stroke="#765447" stroke-width="2"/>
-              <path d="M49 44h19m-14-10v-8h8v8" stroke="#f4e3bf" stroke-width="2"/>
-              <path d="M85 76h79l-14 20h-50z" fill="#f2e7ce" stroke="#496a66" stroke-width="2"/>
-              <path d="M101 76V55h39v21m-30-21v-9h19v9" fill="#e7a25e" stroke="#496a66" stroke-width="2"/>
-              <path d="M104 60h9v8h-9zm14 0h9v8h-9z" fill="#b9ddd2"/>
-              <path d="M107 97c14 4 34 4 51 0m-85 12c12-3 21-3 33 0" fill="none" stroke="#e5eee0" stroke-width="2"/>
-            </svg>
+            <div class="stop-visuals" role="group" aria-label="Real-world view of Johor Bahru">
             <figure class="stop-photo">
               <img src="images/cities/johor-bahru.jpg" alt="Sultan Abu Bakar Mosque entrance in Johor Bahru" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Sultan_Abu_Bakar_Mosque_-_Entrance_Gate.jpg" target="_blank" rel="noopener noreferrer">Sultan Abu Bakar Mosque · Chongkian</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
@@ -702,7 +748,7 @@
       <p class="route-end-note"><span>✳</span> END OF THIS CHART. BEGINNING OF YOUR OWN.</p>
     </section>
 
-    <section class="field-guide reveal">
+    <section class="field-guide reveal" id="field-notes">
       <div class="guide-heading">
         <p class="eyebrow">BEFORE YOU LEAVE THE HARBOUR</p>
         <h2>Good notes make<br><em>brave journeys.</em></h2>
@@ -746,7 +792,7 @@
       <p class="guide-disclaimer">ROUTE TIMES ARE PLANNING ESTIMATES, NOT LIVE SCHEDULES. VERIFY OPERATORS, DEPARTURE TERMINALS AND CURRENT ENTRY REQUIREMENTS BEFORE TRAVEL.</p>
     </section>
 
-    <section class="closing reveal">
+    <section class="closing reveal" id="next-horizon">
       <svg class="closing-horizon" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
         <g fill="none" stroke-width="14" stroke-linecap="round">
           <path d="M-70 290 Q500 125 1070 290" stroke="#a855c4" opacity=".6"/>
